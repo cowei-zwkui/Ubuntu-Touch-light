@@ -1,0 +1,10 @@
+{
+  "version_detail": "rootfs=2026-10-24T06:49:02Z_arm64_ubports/24.04-2.x_140_608c8ff0ad11cb8c1d7ac291f58289b83a7ad29a,device=20261023-26350,boot=20260909-174501Z,keyring=archive-master,tag=24.04-2.2,version=3",
+  "file": {
+    "checksum": "977ff012950e4735733ebbbe7644cd8b636f0d3150fddcd5f76a63c72bd1d6fa",
+    "order": 0,
+    "path": "/pool/rootfs-4245994eb1eb8ac18c7db218e757119357358ce2e161e25e58d3c917dc69be62.tar.xz",
+    "signature": "/pool/rootfs-4245994eb1eb8ac18c7db218e757119357358ce2e161e25e58d3c917dc69be62.tar.xz.asc",
+    "size": 634635684
+  }
+}

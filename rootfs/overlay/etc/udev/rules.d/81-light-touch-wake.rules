@@ -1,0 +1,2 @@
+# NVT starts in gesture mode; an FB unblank loads firmware and enables touch IRQs.
+ACTION=="add", SUBSYSTEM=="graphics", KERNEL=="fb0", ATTR{blank}="0"

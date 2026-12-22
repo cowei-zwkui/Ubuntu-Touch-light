@@ -1,0 +1,10 @@
+[
+  {
+    "Package": "mir1-client-platform-mesa5",
+    "Version": "1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d",
+    "Filename": "pool/main/m/mir1/mir1-client-platform-mesa5_1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d_arm64.deb",
+    "SHA256": "d63c7ca45b7397dcc9649e016613d9e964bcb88cc59fafd008e690b8ebb9dab6",
+    "Size": "53872",
+    "Depends": "libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libmir1client9 (>= 1.8.3), libmir1common7 (>= 1.8.3), libstdc++6 (>= 12)"
+  }
+]

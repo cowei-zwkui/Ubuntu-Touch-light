@@ -1,0 +1,66 @@
+{
+  "logo_a": {
+    "source_sha256": "acad3bd4b5a11286ecda65199ceb92f4fe911538d3f6982c68a8f0068e214fb7",
+    "candidate_sha256": "b407bd3ee638630944176eb32225cea0922b35ecbbdc25ded919ef9dd73263b2",
+    "partition_bytes": 50331648,
+    "frame_count": 51,
+    "changed_frames": [
+      {
+        "index": 0,
+        "compressed_bytes": 23147,
+        "slot_bytes": 24343
+      },
+      {
+        "index": 38,
+        "compressed_bytes": 23147,
+        "slot_bytes": 24343
+      },
+      {
+        "index": 44,
+        "compressed_bytes": 24057,
+        "slot_bytes": 25236
+      }
+    ],
+    "dimensions": [
+      1080,
+      2408
+    ],
+    "unchanged": "All bytes outside frames 0,38,44 slots, including header, charging frames and cert blocks; not re-signed",
+    "unlocked_indicator": "Original top 256 rows of frame 44 preserved",
+    "validation": "All 51 frames decompressed; 48 untouched frames byte-identical"
+  },
+  "logo_b": {
+    "source_sha256": "504a6c0f0a386c6ac6e79cafbd90256690ae4632a80fa1274469d0f2c41806e0",
+    "candidate_sha256": "10ee2f13df058140eb1c6de61b84e038a1c99d0d18853062bd39d2e87a9b95ba",
+    "partition_bytes": 50331648,
+    "frame_count": 51,
+    "changed_frames": [
+      {
+        "index": 0,
+        "compressed_bytes": 23147,
+        "slot_bytes": 24343
+      },
+      {
+        "index": 38,
+        "compressed_bytes": 23147,
+        "slot_bytes": 24343
+      },
+      {
+        "index": 44,
+        "compressed_bytes": 24057,
+        "slot_bytes": 25236
+      }
+    ],
+    "dimensions": [
+      1080,
+      2408
+    ],
+    "unchanged": "All bytes outside frames 0,38,44 slots, including header, charging frames and cert blocks; not re-signed",
+    "unlocked_indicator": "Original top 256 rows of frame 44 preserved",
+    "validation": "All 51 frames decompressed; 48 untouched frames byte-identical"
+  },
+  "user_confirmation": "Only Ubuntu Touch appears at boot; desktop normal",
+  "native_boot_unchanged": true,
+  "desktop_restarts": 0,
+  "keyboard_restarts": 0
+}

@@ -1,0 +1,56 @@
+--- a/usr/share/lomiri/Panel/Indicators/IndicatorItem.qml
++++ b/usr/share/lomiri/Panel/Indicators/IndicatorItem.qml
+@@ -88,7 +88,7 @@
+ 
+             opacity: 1.0
+             font.family: "Ubuntu"
+-            fontSize: "large"
++            fontSize: "medium"
+             font.weight: Font.Light
+             color: root.color
+             Behavior on color { ColorAnimation { duration: LomiriAnimation.FastDuration; easing: LomiriAnimation.StandardEasing } }
+@@ -148,7 +148,7 @@
+ 
+             opacity: 1.0
+             font.family: "Ubuntu"
+-            fontSize: "large"
++            fontSize: "medium"
+             font.weight: Font.Light
+             color: root.color
+             Behavior on color { ColorAnimation { duration: LomiriAnimation.FastDuration; easing: LomiriAnimation.StandardEasing } }
+--- a/usr/share/lomiri/Panel/WithoutCutouts/LomiriPanel/Panel.qml
++++ b/usr/share/lomiri/Panel/WithoutCutouts/LomiriPanel/Panel.qml
+@@ -166,12 +166,14 @@
+                 fill: panelAreaBackground
+                 bottomMargin: -units.gu(1)
+             }
+-            visible: panelState.dropShadow
++            visible: panelState.dropShadow && !root.fullyClosed
+             source: "graphics/rectangular_dropshadow.sci"
+         }
+ 
+         Rectangle {
+             id: panelAreaBackground
++            // Keep the menu color opaque; hide only the collapsed bar background.
++            opacity: root.fullyClosed && !callHint.visible ? 0 : 1
+             color: callHint.visible ? theme.palette.normal.activity :
+                        Qt.hsla(0, 0, Math.round(theme.palette.normal.background.hslLightness), 1)
+             anchors {
+--- a/usr/share/lomiri/Panel/WithCutouts/LomiriPanel/Panel.qml
++++ b/usr/share/lomiri/Panel/WithCutouts/LomiriPanel/Panel.qml
+@@ -167,12 +167,14 @@
+                 fill: panelAreaBackground
+                 bottomMargin: -units.gu(1)
+             }
+-            visible: panelState.dropShadow
++            visible: panelState.dropShadow && !root.fullyClosed
+             source: "graphics/rectangular_dropshadow.sci"
+         }
+ 
+         Rectangle {
+             id: panelAreaBackground
++            // Keep the menu color opaque; hide only the collapsed bar background.
++            opacity: root.fullyClosed && !callHint.visible ? 0 : 1
+             color: callHint.visible ? theme.palette.normal.activity :
+                        Qt.hsla(0, 0, Math.round(theme.palette.normal.background.hslLightness), 1)
+             anchors {

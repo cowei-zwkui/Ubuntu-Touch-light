@@ -1,0 +1,17 @@
+[Unit]
+Description=Start native PulseAudio and sound indicator after Lomiri
+After=light-lomiri.service user@32011.service
+Requires=user@32011.service
+BindsTo=light-lomiri.service
+PartOf=light-lomiri.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=phablet
+Group=phablet
+Environment=XDG_RUNTIME_DIR=/run/user/32011
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/32011/bus
+ExecStart=/usr/bin/systemctl --user start pulseaudio.service pulseaudio-trust-stored.service ayatana-indicator-sound.service
+ExecStop=-/usr/bin/systemctl --user stop ayatana-indicator-sound.service pulseaudio-trust-stored.service
+TimeoutStartSec=30

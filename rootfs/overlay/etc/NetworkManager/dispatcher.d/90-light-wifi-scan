@@ -1,0 +1,5 @@
+#!/bin/sh
+# Refresh immediately after reconnecting as well.
+if [ "$1" = wlan0 ] && [ "$2" = up ]; then
+    /usr/bin/systemctl --no-block start light-wifi-scan.service
+fi

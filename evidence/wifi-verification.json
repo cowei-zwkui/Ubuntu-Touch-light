@@ -1,0 +1,10 @@
+{
+  "user_confirmed": "Wi-Fi password keyboard, connection and web access normal",
+  "nvram_bytes": 2050,
+  "nvram": "Factory calibration applied; original partitions read-only",
+  "reboot": "Automatic reconnect passed multiple ordinary reboots",
+  "interface": "wlan0",
+  "https_bound_interface_test": "SO_BINDTODEVICE=wlan0 -> example.com HTTP/1.1 200 OK",
+  "tested_band": "2.4 GHz",
+  "ssid_and_credentials": "not exported"
+}

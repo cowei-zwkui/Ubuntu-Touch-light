@@ -1,0 +1,26 @@
+[Unit]
+Description=Battery charge hysteresis for native Redmi light
+After=local-fs.target
+ConditionPathExists=/sys/class/power_supply/battery/input_suspend
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/light-charge-guard watch
+Restart=on-failure
+RestartSec=5
+StateDirectory=light-charge-guard
+StateDirectoryMode=0700
+RuntimeDirectory=light-charge-guard
+RuntimeDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+# Allow only this control node through the read-only /sys sandbox.
+ReadOnlyPaths=/sys
+ReadWritePaths=/sys/devices/platform/battery/power_supply/battery/input_suspend
+ReadWritePaths=/proc/mtk_battery_cmd/current_cmd
+
+[Install]
+WantedBy=multi-user.target

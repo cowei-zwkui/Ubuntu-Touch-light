@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-14",
+  "wifi": {
+    "post_reboot_cached_networks": 17,
+    "manual_host_rescan_after_reboot": false,
+    "screen_off_skip_verified": true,
+    "user_confirmed_list_after_reboot": true
+  },
+  "layout": {
+    "dock_hidden_edge_reveal": true,
+    "full_width_dropdown": true,
+    "status_bar_grid_units": 4.5,
+    "status_icon_grid_units": 2.5,
+    "side_inset_grid_units": 2.5,
+    "date_time_user_confirmed_after_reboot": true,
+    "side_text_user_confirmed_unclipped": true,
+    "expanded_header_background_fix": "Background anchors to panel edges; contents retain insets",
+    "expanded_header_fix_user_confirmation": "Both edges filled, no desktop exposed"
+  },
+  "time": {
+    "timezone": "Asia/Shanghai",
+    "rtc_utc_written_and_reboot_verified": true,
+    "ntp_synchronized": true
+  },
+  "charge_guard": {
+    "start_below": 30,
+    "stop_at": 80,
+    "check_seconds": 20,
+    "reboot_enabled_active": true,
+    "post_reboot_capacity": 100,
+    "post_reboot_input_suspend": 1,
+    "post_reboot_status": "Discharging",
+    "usb_online": true,
+    "stop_releases_pause_verified": true,
+    "restart_reapplies_pause_verified": true,
+    "boundary_and_middle_band_policy_checks_passed": true,
+    "full_low_to_high_charge_cycle_tested": false,
+    "runs_during_firmware_offline_charging": false
+  },
+  "lomiri_restarts_after_boot": 0
+}

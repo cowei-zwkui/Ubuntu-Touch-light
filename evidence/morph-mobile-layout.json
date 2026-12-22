@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-15",
+  "display_pixels": [
+    1080,
+    2408
+  ],
+  "before": {
+    "width": 1080,
+    "height": 2219,
+    "screenWidth": 1080,
+    "screenHeight": 2408,
+    "dpr": 1,
+    "visualWidth": 1080,
+    "scrollWidth": 1080,
+    "mobileLayout": false,
+    "touchPoints": 10,
+    "ua": "Mozilla/5.0 (Linux; Ubuntu 24.04) AppleWebKit/537.36 Chrome/140.0.0.0 Safari/537.36"
+  },
+  "browser_only_scaling": true,
+  "window_full_available_width_verified": true,
+  "user_input_touch_confirmation": "not separately confirmed at final size",
+  "wrapper_sha256": "bb6f98eebdd349c7e13d5abe097581946918509912130763255d940dd176938a",
+  "ua_patch_applied_sha256": "5b75646d456f42b3c137f7ef86d7593507c1d357d87ee2b2cc026bad80f1c0a9",
+  "temporary_probe_removed": true,
+  "qml_disk_cache_disabled": false,
+  "actual_http_mobile_ua_verified": true,
+  "normal_reopen_verified": true,
+  "temporary_server_stopped": true,
+  "temporary_test_tabs_removed": 7,
+  "rejected_larger_scale_measurement": {
+    "width": 480,
+    "height": 986,
+    "screenWidth": 480,
+    "screenHeight": 1070,
+    "dpr": 2.25,
+    "visualWidth": 468,
+    "scrollWidth": 468,
+    "mobileLayout": true,
+    "touchPoints": 10,
+    "ua": "Mozilla/5.0 (Linux; Ubuntu 24.04 like Android 9) AppleWebKit/537.36 Chrome/140.0.0.0 Mobile Safari/537.36",
+    "requestUa": "Mozilla/5.0 (Linux; Ubuntu 24.04 like Android 9) AppleWebKit/537.36 Chrome/140.0.0.0 Mobile Safari/537.36"
+  },
+  "accepted_configuration": {
+    "qt_scale_factor": 1.8,
+    "grid_unit_px": 10,
+    "expected_logical_width": 600,
+    "user_size_confirmation": "合适",
+    "dom_measurement_repeated": false
+  }
+}

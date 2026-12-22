@@ -1,0 +1,11 @@
+{
+  "user_confirmed": "Web pages, address-bar keyboard, scrolling and icon relaunch all normal",
+  "app": "Morph Qt6",
+  "launch": "Normal lomiri-app-launch entry selects native wrapper",
+  "vulkan_loader": "Isolated native Ubuntu loader; system Hybris unchanged",
+  "apparmor": "morph-browser (enforce)",
+  "observed_seccomp": 0,
+  "security_audit": false,
+  "scope": "Only browser tested; other apps not repaired",
+  "disable_sandbox_flags_added": false
+}

@@ -1,0 +1,17 @@
+[Unit]
+Description=Refresh native Wi-Fi scan cache after startup
+Wants=NetworkManager.service thunder-wmt-wifi.service
+After=NetworkManager.service thunder-wmt-wifi.service
+ConditionPathExists=/usr/local/sbin/light-wifi-scan
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/light-wifi-scan
+TimeoutStartSec=55
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

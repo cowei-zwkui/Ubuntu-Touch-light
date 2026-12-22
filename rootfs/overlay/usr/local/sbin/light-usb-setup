@@ -1,0 +1,18 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+set -eu
+ip link set lo up
+/usr/local/sbin/light-usb-gadget up
+dev=$(/usr/local/sbin/light-usb-gadget ifname)
+if command -v ethtool >/dev/null; then
+    ethtool -K "$dev" sg off tso off gso off gro off || true
+fi
+mkdir -p /run/sshd /var/lib/misc
+cat >/run/light-udhcpd.conf <<EOF
+interface $dev
+start 172.16.42.2
+end 172.16.42.2
+option subnet 255.255.255.0
+lease_file /run/light-udhcpd.leases
+EOF
+touch /run/light-udhcpd.leases

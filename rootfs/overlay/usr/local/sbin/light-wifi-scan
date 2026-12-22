@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Refresh the native Wi-Fi AP cache after radio startup or association.
+
+Only requests scans; never toggles radios, changes profiles, or prints SSIDs.
+"""
+import json
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+
+def nmcli(*args):
+    return subprocess.run(
+        ['/usr/bin/nmcli', '--wait', '5', *args],
+        capture_output=True, text=True, timeout=7,
+    )
+
+
+# This native indicator does not request fresh AP lists while connected. Keep
+# them fresh while the display is on, without scanning during screen-off idle.
+power = Path('/usr/local/libexec/light-mir-display-power')
+if power.is_file():
+    try:
+        result = subprocess.run([str(power), 'query'], capture_output=True,
+                                text=True, timeout=5)
+        if result.returncode == 0:
+            modes = json.loads(result.stdout.splitlines()[-1])['power_modes']
+            if modes and all(mode != 0 for mode in modes):
+                print('Display off; skipping Wi-Fi cache refresh.')
+                sys.exit(0)
+    except (OSError, ValueError, KeyError, IndexError, subprocess.TimeoutExpired):
+        pass
+
+deadline = time.monotonic() + 40
+while time.monotonic() < deadline:
+    try:
+        radio = nmcli('radio', 'wifi')
+        if radio.returncode == 0 and radio.stdout.strip() == 'disabled':
+            print('Wi-Fi disabled; skipping cache refresh.')
+            sys.exit(0)
+        state = nmcli('-g', 'GENERAL.STATE', 'device', 'show', 'wlan0')
+        # Wait out association/authentication; scanning then may be rejected.
+        if state.returncode == 0 and state.stdout.split(' ', 1)[0].strip() in ('30', '100'):
+            request = nmcli('device', 'wifi', 'rescan', 'ifname', 'wlan0')
+            if request.returncode == 0:
+                print('Wi-Fi cache refresh requested on wlan0.')
+                sys.exit(0)
+    except subprocess.TimeoutExpired:
+        pass
+    time.sleep(2)
+print('Wi-Fi scan request did not become ready within 40 seconds.', file=sys.stderr)
+sys.exit(1)

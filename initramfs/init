@@ -1,0 +1,78 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+mkdir -p /proc /sys /dev /run /tmp
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs -o mode=0755 devtmpfs /dev || mount -t tmpfs -o mode=0755 tmpfs /dev
+mknod /dev/null c 1 3
+mknod /dev/console c 5 1
+mknod /dev/kmsg c 1 11
+chmod 666 /dev/null
+mkdir -p /dev/pts /dev/shm
+mount -t devpts -o gid=5,mode=620 devpts /dev/pts
+mount -t tmpfs tmpfs /run
+mount -t tmpfs tmpfs /tmp
+[ ! -w /proc/sys/kernel/hotplug ] || echo /sbin/mdev > /proc/sys/kernel/hotplug
+mdev -s
+echo light-linux > /proc/sys/kernel/hostname
+# Reboot to Fastboot after 120 seconds if this trial gets no userspace ACK.
+if grep -q 'light.kernel_trial=1' /proc/cmdline; then
+    cp /usr/local/sbin/light-reboot /run/ut-trial-reboot
+    (
+        cd /run
+        sleep 120
+        [ -e ut-kernel-accepted ] || ./ut-trial-reboot
+    ) &
+fi
+echo 'Redmi light: native Alpine Linux initramfs' > /dev/kmsg
+mkdir -p /sys/fs/pstore /sys/kernel/config
+mount -t pstore pstore /sys/fs/pstore
+# Only switch to the installed system after its transfer and checksum completed.
+mkdir -p /newroot
+for u in /sys/class/block/*/uevent; do
+    grep -qx PARTNAME=userdata "$u" || continue
+    dev=$(sed -n 's/^DEVNAME=//p' "$u")
+    if mount -t ext4 -o rw,noatime "/dev/$dev" /newroot; then
+        if grep -q 'light.root=ut-noble' /proc/cmdline &&
+           [ -f /newroot/opt/ubuntu-touch-noble-staging/system/etc/light-native-installed ]; then
+            mkdir -p /utroot /run/light-alpine
+            mount --bind /newroot/opt/ubuntu-touch-noble-staging/system /utroot || break
+            mount --move /newroot /run/light-alpine || break
+            for m in /dev /proc /sys /run; do
+                mount --move "$m" "/utroot$m"
+            done
+            exec switch_root /utroot /sbin/init
+        fi
+        if [ -f /newroot/etc/light-linux-installed ]; then
+            for m in /dev /proc /sys /run; do
+                mount --move "$m" "/newroot$m"
+            done
+            exec switch_root /newroot /sbin/init
+        fi
+        umount /newroot
+    fi
+done
+for i in 1 2 3 4 5 6 7 8 9 10; do
+    /usr/lib/thunder/usb-gadget up && break
+    sleep 2
+done
+iface=$(/usr/lib/thunder/usb-gadget ifname)
+ethtool -K "$iface" sg off tso off gso off gro off 2>/run/ethtool-errors
+ip link set lo up
+echo 'nameserver 1.1.1.1' > /etc/resolv.conf
+echo "interface $iface" > /run/udhcpd.conf
+cat >> /run/udhcpd.conf <<'EOF'
+start 172.16.42.2
+end 172.16.42.2
+option subnet 255.255.255.0
+lease_file /run/udhcpd.leases
+EOF
+touch /run/udhcpd.leases
+udhcpd /run/udhcpd.conf
+mkdir -p /run/sshd
+/usr/sbin/sshd -E /run/sshd.log
+echo 'Native Alpine Linux started; SSH root@172.16.42.1' > /dev/kmsg
+while :; do
+    sleep 30
+done

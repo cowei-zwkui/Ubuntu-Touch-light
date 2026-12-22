@@ -1,0 +1,11 @@
+[Unit]
+Description=Keep native Wi-Fi scan cache fresh while the screen is on
+
+[Timer]
+OnBootSec=25
+OnUnitInactiveSec=60
+AccuracySec=5
+Unit=light-wifi-scan.service
+
+[Install]
+WantedBy=timers.target

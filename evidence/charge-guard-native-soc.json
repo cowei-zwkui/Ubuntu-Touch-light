@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-19",
+  "thresholds": {
+    "start_below": 30,
+    "stop_at": 80,
+    "seconds": 20
+  },
+  "input": "max(display, native kernel SOC); pause if gauge unavailable",
+  "temporary_cutoff_test": {
+    "display_soc": 69,
+    "kernel_soc": 75.1,
+    "cutoff": 75,
+    "charging_current_uA": -1326200,
+    "paused_current_uA": 410100,
+    "input_suspend": 1,
+    "power_path": 0,
+    "charger_inhibited": 1,
+    "restored_30_80": true
+  },
+  "ordinary_reboot_enabled_active": true,
+  "postboot": {
+    "display_soc": 69,
+    "kernel_soc": 75.01,
+    "input_suspend": 1,
+    "charger_inhibited": 1
+  },
+  "full_30_to_80_cycle_verified": false,
+  "fuel_gauge_root_cause_fully_resolved": false,
+  "firmware_off_mode_protected": false,
+  "hashes": {
+    "/usr/local/sbin/light-charge-guard": "5747e915c90d0121d567e5193131cd3288dc4c10d42a8a8c7c9b2919d0925c42",
+    "/etc/systemd/system/light-charge-guard.service": "19a256384c131f1998a1807893dcb29db3e3617b58c93c83d66887b87a0798df"
+  }
+}

@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Start Maliit after the native Lomiri Xwayland listener accepts a client."""
+import socket
+import struct
+import subprocess
+import time
+
+deadline = time.monotonic() + 40
+last_error = None
+while time.monotonic() < deadline:
+    try:
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as stream:
+            stream.settimeout(3)
+            stream.connect('/tmp/.X11-unix/X0')
+            stream.sendall(struct.pack('<BBHHHHH', 108, 0, 11, 0, 0, 0, 0))
+            header = b''
+            while len(header) < 8:
+                part = stream.recv(8 - len(header))
+                if not part:
+                    raise RuntimeError('Xwayland closed its setup connection')
+                header += part
+            if header[0] != 1:
+                raise RuntimeError('Xwayland has not authorized the phablet client')
+            remaining = struct.unpack_from('<H', header, 6)[0] * 4
+            while remaining:
+                part = stream.recv(min(remaining, 65536))
+                if not part:
+                    raise RuntimeError('Incomplete Xwayland setup reply')
+                remaining -= len(part)
+        break
+    except (OSError, RuntimeError) as exc:
+        last_error = exc
+        time.sleep(1)
+else:
+    raise SystemExit(f'Xwayland is not ready: {last_error}')
+subprocess.run(['systemctl', '--user', 'start', 'maliit-server.service'], check=True)

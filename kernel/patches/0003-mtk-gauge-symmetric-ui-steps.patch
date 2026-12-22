@@ -1,0 +1,73 @@
+--- a/drivers/power/supply/mediatek/battery/mtk_battery_recovery.c
++++ b/drivers/power/supply/mediatek/battery/mtk_battery_recovery.c
+@@ -249,40 +249,19 @@
+ /* update uisoc ht/lt gap */
+ void fg_update_fg_bat_int2_threshold(void)
+ {
+-	int D_Remain = 0;
+-
+ 	car = get_fg_hw_car();
+ 	fg_update_quse(1);
+ 
+-	/* calculate ui ht gap */
+-	ht_gap = quse_tb1 / 100;
+-
+-	if (ht_gap < (quse_tb1 / 1000))
+-		ht_gap = quse_tb1 / 1000;
+-
+-	if (ui_soc <= 100)
+-		ht_gap = quse_tb1 / 200;
+-
++	/* Charge and discharge must account for the same amount per UI step.
++	 * diff_soc_setting configures the raw SOC interrupt, not the UI step.
++	 */
++	ht_gap = quse_tb1 / (ui_soc <= 100 ? 200 : 100);
+ 	if (ht_gap < CAR_MIN_GAP)
+ 		ht_gap = CAR_MIN_GAP;
++	lt_gap = ht_gap;
+ 
+-	/* calculate ui lt_gap */
+-	D_Remain = soc * quse_tb1 / 10000;
+-	lt_gap = D_Remain * pdata->diff_soc_setting / ui_soc;
+-
+-	if (lt_gap < (quse_tb1 / 1000))
+-		lt_gap = quse_tb1 / 1000;
+-
+-	if (ui_soc <= 100)
+-		lt_gap = quse_tb1 / 200;
+-
+-	if (lt_gap < CAR_MIN_GAP)
+-		lt_gap = CAR_MIN_GAP;
+-
+-	bm_err(
+-		"[%s]car:%d quse_tb1[%d %d] gap[%d %d][%d]\n",
+-		__func__,
+-		car, quse_tb1, soc, ht_gap, lt_gap, D_Remain);
++	bm_err("[%s]car:%d quse_tb1[%d %d] gap[%d %d]\n",
++		__func__, car, quse_tb1, soc, ht_gap, lt_gap);
+ }
+ 
+ 
+@@ -436,8 +415,7 @@
+  * coulomb counter steps of ht_gap, and a full battery draws too little
+  * current to take another step, so it stayed below 100% for good. Do
+  * what the fuelgauged daemon does and report the battery as full; the
+- * coulomb soc is left alone, and fgr_bat_int2_l_handler() already
+- * scales the discharge steps by ui_soc / soc so the two converge.
++ * coulomb soc is left alone.
+  */
+ void fgr_chr_full_handler(void)
+ {
+@@ -546,11 +524,7 @@
+ 
+ 	fg_update_fg_bat_int2_threshold();
+ 
+-	if (ui_soc > soc && soc >= 100) {
+-		ui_gap_lt = delta_car_bat0 * UNIT_TRANS_100 / lt_gap;
+-		ui_gap_lt = ui_gap_lt * ui_soc / soc;
+-	} else
+-		ui_gap_lt = delta_car_bat0 * UNIT_TRANS_100 / lt_gap;
++	ui_gap_lt = delta_car_bat0 * UNIT_TRANS_100 / lt_gap;
+ 
+ 	bm_err("[%s][IN]ui_soc %d, lt_gap[%d %d] _car[%d %d %d]\n",
+ 		__func__,

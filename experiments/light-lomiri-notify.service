@@ -1,0 +1,34 @@
+[Unit]
+Description=Ubuntu Touch Lomiri on Redmi light
+After=light-gpu.service systemd-user-sessions.service user@32011.service accounts-daemon.service
+Wants=user@32011.service accounts-daemon.service
+Requires=light-gpu.service
+Conflicts=lightdm.service
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=notify
+TimeoutStartSec=120
+User=phablet
+Group=phablet
+SupplementaryGroups=input video render tty
+PAMName=login
+TTYPath=/dev/tty7
+StandardInput=tty
+StandardOutput=journal
+StandardError=journal
+TTYReset=yes
+TTYVHangup=yes
+WorkingDirectory=/home/phablet
+EnvironmentFile=/etc/default/light-lomiri
+ExecStartPre=+/usr/bin/busybox chvt 7
+ExecStart=/usr/libexec/lomiri-systemd-wrapper --mode=full-shell
+ExecStartPost=/usr/bin/systemctl --user start --no-block maliit-server.service
+ExecStopPost=-/usr/bin/systemctl --user stop maliit-server.service
+ExecStopPost=-/usr/bin/systemctl --user start --no-block lal-application-end.target
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical.target

@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-15",
+  "layout": "centered overlapping horizontal cards",
+  "aspect_preserved": true,
+  "portrait_preview_fraction_approx": 0.6,
+  "card_step_fraction_of_width": 0.48,
+  "user_size_confirmation": true,
+  "input_gain": 0.85,
+  "additional_velocity_or_deceleration_caps": false,
+  "multi_card_flick_allowed": true,
+  "settle_snap_delay_ms": 120,
+  "user_final_free_flick_confirmation": "not repeated after explicit request to remove caps",
+  "user_rejected_gain_065_bounded_inertia": "too sluggish",
+  "original_vertical_close_handler_retained": true,
+  "live_hashes_checked": 5,
+  "original_backup": "/var/backups/light-spread-stack-full-original.tar.gz",
+  "lomiri_active": true,
+  "lomiri_restarts": 0
+}

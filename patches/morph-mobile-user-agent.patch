@@ -1,0 +1,12 @@
+--- a/usr/lib/aarch64-linux-gnu/qt6/qml/Morph/Web/UserAgent02.qml
++++ b/usr/lib/aarch64-linux-gnu/qt6/qml/Morph/Web/UserAgent02.qml
+@@ -69,7 +69,8 @@
+     }
+ 
+     function calcScreenSize() {
+-        return (screenDiagonal === 0) ? "unknown" : (screenDiagonal > 0 && screenDiagonal < 190) ? "small" : "large"
++        // The light panel reports 0mm while its screen information initializes.
++        return (screenDiagonal === 0) ? "small" : (screenDiagonal > 0 && screenDiagonal < 190) ? "small" : "large"
+     }
+ 
+     function getChromiumVersionOfDefaultProfile() {

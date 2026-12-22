@@ -1,0 +1,4 @@
+# Redmi light native Mesa: exact read-only device discovery paths.
+/sys/module/apparmor/parameters/enabled r,
+/sys/devices/platform/13000000.mali/uevent r,
+/sys/devices/platform/14000000.dispsys_config/uevent r,

@@ -1,0 +1,7 @@
+{
+  "package": "clock.ubports",
+  "version": "4.1.1",
+  "path": "usr/share/click/preinstalled/clock.ubports/4.1.1/share/lomiri-clock-app/lomiri-clock-app.qml",
+  "before_sha256": "daaefe7310a9f1bb36dc1cecd46d0eef561f720713b830ed3d1cade0465db859",
+  "after_sha256": "c6be2811357e1ecb8b3bf878adc63c83cb37abdc0e766ffaf421db4d249d768b"
+}

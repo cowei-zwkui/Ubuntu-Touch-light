@@ -1,0 +1,8 @@
+*.patch -whitespace
+*.diff -whitespace
+LICENSE -whitespace
+vendor/** -whitespace
+*.gz binary
+*.xz binary
+*.dtb binary
+*.png binary

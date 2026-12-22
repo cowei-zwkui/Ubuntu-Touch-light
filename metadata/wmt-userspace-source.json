@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/vitoramaral10/thunder-os",
+  "commit": "7faa96d1e83602bb23c6f1ea28dbd65ac19590d2",
+  "path": "rootfs/packages/thunder-mediatek-wmt/thunder_wmt.py",
+  "sha256": "88e8c9ac34fb6263f320a19531376e499d84619f4b3859e77e53ccdbb92036a5",
+  "license": "GPL-3.0-or-later",
+  "local_changes": "Python helper unchanged; service ordering adapted for native Ubuntu and NVRAM precheck required"
+}

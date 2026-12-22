@@ -1,0 +1,92 @@
+--- a/usr/share/lomiri/Shell.qml
++++ b/usr/share/lomiri/Shell.qml
+@@ -675,6 +675,9 @@
+                     ? (deviceConfig.collapsedPanelHeight || 0) : 0)
+             expandedPanelHeight: units.gu(7)
+             partialWidth: false // Full-width indicator menus on the phone.
++            // Only the home wallpaper is transparent; track every drawer frame.
++            collapsedBackgroundReveal: shell.atDesktop && !shell.showingGreeter && !stage.spreadShown
++                ? launcher.drawerRevealProgress : 1
+             applicationMenuContentX: launcher.lockedVisible ? launcher.panelWidth : 0
+             screenIndex: shell.screenIndex
+ 
+--- a/usr/share/lomiri/Launcher/Launcher.qml
++++ b/usr/share/lomiri/Launcher/Launcher.qml
+@@ -53,6 +53,9 @@
+ 
+     readonly property bool shown: panel.x > -panel.width
+     readonly property bool drawerShown: drawer.x == 0
++    // Unlike drawerShown, this updates throughout dragging and slide animations.
++    readonly property real drawerRevealProgress: drawer.width > 0
++        ? Math.max(0, Math.min(1, (drawer.x + drawer.width) / drawer.width)) : 0
+ 
+     // emitted when an application is selected
+     signal launcherApplicationSelected(string appId)
+--- a/usr/share/lomiri/Panel/WithoutCutouts/LomiriPanel/Panel.qml
++++ b/usr/share/lomiri/Panel/WithoutCutouts/LomiriPanel/Panel.qml
+@@ -50,6 +50,7 @@
+     property bool fullscreenMode: false
+     property real panelAreaShowProgress: 1.0
+     property bool greeterShown: false
++    property real collapsedBackgroundReveal: 1
+     property bool hasKeyboard: false
+     property bool supportsMultiColorLed: true
+     property var blurSource : null
+@@ -166,20 +167,19 @@
+                 fill: panelAreaBackground
+                 bottomMargin: -units.gu(1)
+             }
+-            visible: panelState.dropShadow && !root.fullyClosed
++            visible: panelState.dropShadow && panelAreaBackground.width > 0
+             source: "graphics/rectangular_dropshadow.sci"
+         }
+ 
+         Rectangle {
+             id: panelAreaBackground
+-            // Keep the menu color opaque; hide only the collapsed bar background.
+-            opacity: root.fullyClosed && !callHint.visible ? 0 : 1
++            // Slide the background edge with the drawer; do not fade the whole bar.
++            width: parent.width * (root.fullyClosed && !callHint.visible ? root.collapsedBackgroundReveal : 1)
+             color: callHint.visible ? theme.palette.normal.activity :
+                        Qt.hsla(0, 0, Math.round(theme.palette.normal.background.hslLightness), 1)
+             anchors {
+                 top: parent.top
+                 left: parent.left
+-                right: parent.right
+             }
+             height: minimizedPanelHeight
+ 
+--- a/usr/share/lomiri/Panel/WithCutouts/LomiriPanel/Panel.qml
++++ b/usr/share/lomiri/Panel/WithCutouts/LomiriPanel/Panel.qml
+@@ -51,6 +51,7 @@
+     property bool fullscreenMode: false
+     property real panelAreaShowProgress: 1.0
+     property bool greeterShown: false
++    property real collapsedBackgroundReveal: 1
+     property bool hasKeyboard: false
+     property bool supportsMultiColorLed: true
+     property var blurSource : null
+@@ -167,20 +168,19 @@
+                 fill: panelAreaBackground
+                 bottomMargin: -units.gu(1)
+             }
+-            visible: panelState.dropShadow && !root.fullyClosed
++            visible: panelState.dropShadow && panelAreaBackground.width > 0
+             source: "graphics/rectangular_dropshadow.sci"
+         }
+ 
+         Rectangle {
+             id: panelAreaBackground
+-            // Keep the menu color opaque; hide only the collapsed bar background.
+-            opacity: root.fullyClosed && !callHint.visible ? 0 : 1
++            // Slide the background edge with the drawer; do not fade the whole bar.
++            width: parent.width * (root.fullyClosed && !callHint.visible ? root.collapsedBackgroundReveal : 1)
+             color: callHint.visible ? theme.palette.normal.activity :
+                        Qt.hsla(0, 0, Math.round(theme.palette.normal.background.hslLightness), 1)
+             anchors {
+                 top: parent.top
+                 left: parent.left
+-                right: parent.right
+             }
+             height: minimizedPanelHeight
+ 

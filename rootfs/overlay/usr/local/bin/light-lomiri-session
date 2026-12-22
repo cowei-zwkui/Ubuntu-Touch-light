@@ -1,0 +1,35 @@
+#!/usr/bin/python3
+# SPDX-License-Identifier: MIT
+"""Load the saved Touch language before starting the custom Lomiri session."""
+import json
+import os
+import pwd
+import re
+import subprocess
+import sys
+
+user = pwd.getpwuid(os.getuid()).pw_name
+result = subprocess.run(
+    ['busctl', '--json=short', 'get-property', 'org.freedesktop.Accounts',
+     '/org/freedesktop/Accounts/User' + str(os.getuid()),
+     'org.freedesktop.Accounts.User', 'Languages'],
+    capture_output=True, text=True, check=True)
+languages = json.loads(result.stdout)['data']
+languages = [value for value in languages if re.fullmatch(r'[A-Za-z0-9_.@-]+', value)]
+if languages:
+    language = languages[0]
+    base, separator, modifier = language.partition('@')
+    locale = base if '.' in base else base + '.UTF-8'
+    if separator:
+        locale += '@' + modifier
+    for key in list(os.environ):
+        if key.startswith('LC_'):
+            del os.environ[key]
+    os.environ['LANG'] = locale
+    os.environ['LANGUAGE'] = ':'.join(languages)
+    # Applications activated by D-Bus/systemd must inherit the same language.
+    subprocess.run(['dbus-update-activation-environment', '--systemd',
+                    'LANG=' + locale, 'LANGUAGE=' + os.environ['LANGUAGE'],
+                    'LC_ALL=', 'LC_MESSAGES='], check=True)
+os.execv('/usr/libexec/lomiri-systemd-wrapper',
+         ['/usr/libexec/lomiri-systemd-wrapper'] + sys.argv[1:])

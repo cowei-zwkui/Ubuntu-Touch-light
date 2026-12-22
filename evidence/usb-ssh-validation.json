@@ -1,0 +1,11 @@
+{
+  "ubuntu": [
+    "Pinned host verification and key authentication",
+    "Interactive TTY login and exit",
+    "Remote uname command",
+    "Script/key directory containing spaces",
+    "Desktop launcher installed and trusted"
+  ],
+  "windows": "PowerShell payload syntax parsed using official PowerShell 7.4.6 on Linux; Windows networking, UAC and ACL execution not tested",
+  "private_keys": "Not included in source or archive of scripts"
+}

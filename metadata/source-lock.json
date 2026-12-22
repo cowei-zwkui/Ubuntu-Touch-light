@@ -1,0 +1,37 @@
+{
+  "device": {
+    "product": "light",
+    "model": "22041219C",
+    "soc": "MT6833",
+    "tested_slot": "b"
+  },
+  "kernel": {
+    "base_url": "https://github.com/MiCode/Xiaomi_Kernel_OpenSource/archive/a40ceab8943703f33e935cb0b86d0f69aa2044dd.tar.gz",
+    "base_commit": "a40ceab8943703f33e935cb0b86d0f69aa2044dd",
+    "base_sha512": "d0aa0cd26632a4ce272eea248c3db0003ba61c525814bc1d7aa83f14860f55a7b7e6cb15153154be6319936bcb4171aaed3de913e09d577623a1c5c55893a1df",
+    "version": "4.19.325-perf",
+    "thunder_url": "https://github.com/vitoramaral10/thunder-os",
+    "thunder_commit": "7faa96d1e83602bb23c6f1ea28dbd65ac19590d2",
+    "compiler": "aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "linker": "GNU Binutils for Ubuntu 2.46",
+    "tested_build": "4.19.325-perf #3 (light-gauge@light)",
+    "patches": [
+      {
+        "path": "kernel/patches/0001-fix-smi-probe-order-and-bounds.patch",
+        "sha256": "cdae4ea6fe87ceb35ee940304c48cff356bfa24fa80eeec32c1db44e8cbd1f8c"
+      },
+      {
+        "path": "kernel/patches/0002-mt6359-shared-dacl.patch",
+        "sha256": "0b123b576b19dec2a081fbd21179fe37268ed0711f18890a17fb76307bd469c1"
+      },
+      {
+        "path": "kernel/patches/0003-mtk-gauge-symmetric-ui-steps.patch",
+        "sha256": "5ab0d4ca5d38183dbb04c82a329b763863b27d138e388753e0a9e8eba27886d3"
+      }
+    ]
+  },
+  "rootfs_base": "https://system-image.ubports.com",
+  "ubuntu_deb_base": "https://ports.ubuntu.com/ubuntu-ports/",
+  "published_boot_images": false,
+  "reason": "Local boot images embed device SSH host private keys and owner authorized_keys; vendor touch firmware is also excluded."
+}

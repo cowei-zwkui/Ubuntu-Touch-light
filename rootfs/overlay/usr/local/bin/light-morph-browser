@@ -1,0 +1,13 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Native loader only for Morph: leave the system Hybris provider unchanged.
+set -eu
+export QT_VULKAN_LIB=/usr/lib/light-browser-native/libvulkan.so.1
+# 1080 physical pixels become 600 logical pixels; keep controls at 18px/gu.
+export QT_SCALE_FACTOR=1.8
+export QT_SCALE_FACTOR_ROUNDING_POLICY=PassThrough
+export GRID_UNIT_PX=10
+export MESA_SHADER_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/morph-browser"
+export APP_ID="${APP_ID:-morph-browser}"
+mkdir -p "$MESA_SHADER_CACHE_DIR"
+exec /usr/bin/morph-browser "$@"

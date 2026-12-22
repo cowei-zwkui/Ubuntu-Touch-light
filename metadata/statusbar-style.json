@@ -1,0 +1,17 @@
+[
+  {
+    "path": "usr/share/lomiri/Panel/Indicators/IndicatorItem.qml",
+    "before_sha256": "560abb81bf65c730773b2dbae00c5f455ddbc6615d619a50b2f00e63094eb142",
+    "after_sha256": "e041fe4f69d1f40e348847797cba22c9b53dac6063bd3188c838a4a327847087"
+  },
+  {
+    "path": "usr/share/lomiri/Panel/WithoutCutouts/LomiriPanel/Panel.qml",
+    "before_sha256": "f44ad1b9181aa625411e7ac352c6159b08ea911d71c51aed40106860d39c24e7",
+    "after_sha256": "087c0b43f2b08385e165dd7ff2469feb234e7b4d76d2bc2eb8add306edf2ee05"
+  },
+  {
+    "path": "usr/share/lomiri/Panel/WithCutouts/LomiriPanel/Panel.qml",
+    "before_sha256": "b9b48b5623db8eb8a9033e2f8d36efbfc65b097fc04fe03dcb1fc11a7425ebdd",
+    "after_sha256": "9d3a22709fa86f561819c35f71edf875be2c055c229c853ff2025bf5f6cc8abc"
+  }
+]

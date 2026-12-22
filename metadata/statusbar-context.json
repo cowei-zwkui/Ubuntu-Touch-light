@@ -1,0 +1,22 @@
+[
+  {
+    "path": "usr/share/lomiri/Shell.qml",
+    "before_sha256": "b22ffb250d9081c09909b864971b0625a46afb50d3445cb997a6a5cc635e0571",
+    "after_sha256": "951a0e78519434a223e0e62440e846d44a9fc9d6fdf10df86148ad05e39b784d"
+  },
+  {
+    "path": "usr/share/lomiri/Launcher/Launcher.qml",
+    "before_sha256": "5e2366a86c857a803ac7ce2aa996b9f2d8bd4f4872a3e8972d6cd20358430c17",
+    "after_sha256": "5e4f792f2ea9862d804c1da8144f99e854f34310657bbcb6ceefe0223a54fe80"
+  },
+  {
+    "path": "usr/share/lomiri/Panel/WithoutCutouts/LomiriPanel/Panel.qml",
+    "before_sha256": "087c0b43f2b08385e165dd7ff2469feb234e7b4d76d2bc2eb8add306edf2ee05",
+    "after_sha256": "9603dcaa4f34306319ccb10017f074567cc2352b5ed0fc4a1f353d76365af5d1"
+  },
+  {
+    "path": "usr/share/lomiri/Panel/WithCutouts/LomiriPanel/Panel.qml",
+    "before_sha256": "9d3a22709fa86f561819c35f71edf875be2c055c229c853ff2025bf5f6cc8abc",
+    "after_sha256": "0305a565d6ca1320af47c393905f0f373e3c8ed1000b48f47322476a78539b01"
+  }
+]

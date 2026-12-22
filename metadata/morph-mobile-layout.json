@@ -1,0 +1,13 @@
+{
+  "package": "qml6-module-morph-web:arm64",
+  "version": "1.99.4+0~20260827203700.13+ubports24.04.2~1.gbpb6f91a",
+  "path": "usr/lib/aarch64-linux-gnu/qt6/qml/Morph/Web/UserAgent02.qml",
+  "before_sha256": "1f931c028c671ee069eee2182a39e521ebb3615716e93579e278d06ed17994b1",
+  "after_sha256": "5b75646d456f42b3c137f7ef86d7593507c1d357d87ee2b2cc026bad80f1c0a9",
+  "qt_scale_factor": 1.8,
+  "grid_unit_px": 10,
+  "logical_width": 600,
+  "desktop_mode": false,
+  "browser_package": "morph-browser-qt6",
+  "logical_width_status": "expected from 1080/1.8; user accepted size"
+}

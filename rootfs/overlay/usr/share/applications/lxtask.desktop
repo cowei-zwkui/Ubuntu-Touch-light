@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Task Manager
+Name[zh_CN]=任务管理器
+Comment=View CPU, memory and running processes
+Comment[zh_CN]=查看CPU、内存使用率和进程列表
+Exec=/usr/local/bin/light-system-monitor
+Icon=/usr/share/icons/hicolor/scalable/apps/light-task-manager.svg
+TryExec=/usr/bin/lxtask
+Terminal=false
+Categories=System;Monitor;
+StartupWMClass=lxtask
+X-Lomiri-Touch=true

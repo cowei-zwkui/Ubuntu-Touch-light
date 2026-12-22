@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-14",
+  "kernel": "4.19.325-perf",
+  "boot_image_changed": false,
+  "desktop": "User confirmed desktop and settings touch normal after removing failing OSK startup from PAM desktop ExecStartPost",
+  "keyboard": "User confirmed on-screen keyboard uname -a execution",
+  "ordinary_reboot": "New boot ID; root Lomiri, keyboard bridge, user Maliit all active, NRestarts=0",
+  "post_reboot_user_confirmation": "Keyboard input normal; short power-key press does not power the device off",
+  "rendering": "Maliit uses XCB EGL / GPU, QT_QUICK_BACKEND unset",
+  "compositor_fix": "Mir 1.8.3 ABI53 shim maps only Maliit freestyle Xwayland surface to inputmethod",
+  "app_armor": "Kept enabled",
+  "charging": "Prior measured charging 500-600mA, 33.6-33.8C using driver-specific negative-charging convention; later reported Full",
+  "not_verified": [
+    "Wi-Fi",
+    "cellular",
+    "audio",
+    "suspend/resume",
+    "long-term power/charging behavior",
+    "OTA"
+  ],
+  "screen_key_live_test": "Final Mir DPMS implementation: user confirmed no backlight glow and normal wake/touch/keyboard; kernel panel unprepare/prepare verified",
+  "screen_service_cold_boot_tested": false,
+  "screen_backend": "Mir base display configuration preview+confirm power mode 3/off and 0/on"
+}

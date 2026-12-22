@@ -1,0 +1,146 @@
+Subject: [PATCH] ASoC: mt6359: preserve DACL for concurrent receiver and lineout
+
+The receiver and left lineout both consume DACL but previously reset the
+shared DAC and zero-cross detector independently. Track the active
+output widgets, retain DACL until its last consumer stops, and preserve
+the lineout analog settings when enabling receiver low-noise mode.
+Single-output paths retain their existing initialization values. This is
+a device experiment, pending hardware validation; it does not create
+separate stereo channels.
+
+---
+--- a/sound/soc/codecs/mt6359.c
++++ b/sound/soc/codecs/mt6359.c
+@@ -2129,6 +2129,13 @@
+ 	return 0;
+ }
+ 
++/* DAPM serializes these events under the card mutex. */
++static bool mt6359_lineout_uses_dacl(struct mt6359_priv *priv)
++{
++	return priv->dev_counter[DEVICE_LO] &&
++	       priv->mux_select[MUX_LO] == LO_MUX_L_DAC;
++}
++
+ static int mt_rcv_event(struct snd_soc_dapm_widget *w,
+ 			struct snd_kcontrol *kcontrol,
+ 			int event)
+@@ -2143,6 +2150,7 @@
+ 
+ 	switch (event) {
+ 	case SND_SOC_DAPM_PRE_PMU:
++		priv->dev_counter[DEVICE_RCV] = 1;
+ 		/* Enable AUD_ZCD */
+ 		zcd_enable(priv, true, DEVICE_RCV);
+ 
+@@ -2177,22 +2185,33 @@
+ 		regmap_write(priv->regmap, MT6359_ZCD_CON3,
+ 			     priv->ana_gain[AUDIO_ANALOG_VOLUME_HSOUTL]);
+ 
+-		/* Enable Audio DAC  */
+-		regmap_write(priv->regmap, MT6359_AUDDEC_ANA_CON0, 0x0009);
+-		/* Enable low-noise mode of DAC */
+-		regmap_write(priv->regmap, MT6359_AUDDEC_ANA_CON9, 0x0001);
++		/* RCV and lineout can share DACL: do not reset the other output. */
++		if (mt6359_lineout_uses_dacl(priv)) {
++			regmap_update_bits(priv->regmap, MT6359_AUDDEC_ANA_CON0,
++					   0x000f, 0x0009);
++			regmap_update_bits(priv->regmap, MT6359_AUDDEC_ANA_CON9,
++					   0x0001, 0x0001);
++		} else {
++			regmap_write(priv->regmap, MT6359_AUDDEC_ANA_CON0, 0x0009);
++			regmap_write(priv->regmap, MT6359_AUDDEC_ANA_CON9, 0x0001);
++		}
+ 		/* Switch HS MUX to audio DAC */
+ 		regmap_write(priv->regmap, MT6359_AUDDEC_ANA_CON6, 0x009b);
+ 		break;
+ 	case SND_SOC_DAPM_PRE_PMD:
++		priv->dev_counter[DEVICE_RCV] = 0;
+ 		/* HS mux to open */
+ 		regmap_update_bits(priv->regmap, MT6359_AUDDEC_ANA_CON6,
+ 				   RG_AUDHSMUXINPUTSEL_VAUDP32_MASK_SFT,
+ 				   RCV_MUX_OPEN);
+ 
+-		/* Disable Audio DAC */
+-		regmap_update_bits(priv->regmap, MT6359_AUDDEC_ANA_CON0,
+-				   0x000f, 0x0000);
++		/* Keep DACL running while lineout is still consuming it. */
++		if (mt6359_lineout_uses_dacl(priv))
++			regmap_update_bits(priv->regmap, MT6359_AUDDEC_ANA_CON9,
++					   0x0001, 0x0000);
++		else
++			regmap_update_bits(priv->regmap, MT6359_AUDDEC_ANA_CON0,
++					   0x000f, 0x0000);
+ 
+ 		/* decrease HS gain to minimum gain step by step */
+ 		regmap_write(priv->regmap, MT6359_ZCD_CON3, DL_GAIN_N_40DB);
+@@ -2205,8 +2224,11 @@
+ 		regmap_update_bits(priv->regmap, MT6359_AUDDEC_ANA_CON6,
+ 				   RG_AUDHSPWRUP_IBIAS_VAUDP32_MASK_SFT, 0x0);
+ 
+-		/* Disable AUD_ZCD */
+-		zcd_enable(priv, false, DEVICE_RCV);
++		/* The zero-cross detector is shared too. */
++		if (priv->dev_counter[DEVICE_LO])
++			zcd_enable(priv, true, DEVICE_LO);
++		else
++			zcd_enable(priv, false, DEVICE_RCV);
+ 		break;
+ 	default:
+ 		break;
+@@ -2228,6 +2250,7 @@
+ 
+ 	switch (event) {
+ 	case SND_SOC_DAPM_PRE_PMU:
++		priv->dev_counter[DEVICE_LO] = 1;
+ 		/* Enable AUD_ZCD */
+ 		zcd_enable(priv, true, DEVICE_LO);
+ 
+@@ -2274,8 +2297,9 @@
+ 			}
+ 			/* Enable DACL and switch HP MUX to open*/
+ 			regmap_write(priv->regmap, MT6359_AUDDEC_ANA_CON0, 0x3009);
+-			/* Disable low-noise mode of DAC */
+-			regmap_write(priv->regmap, MT6359_AUDDEC_ANA_CON9, 0xf200);
++			/* Match receiver low-noise mode regardless of power-up order. */
++			regmap_write(priv->regmap, MT6359_AUDDEC_ANA_CON9,
++				     priv->dev_counter[DEVICE_RCV] ? 0xf201 : 0xf200);
+ 			usleep_range(100, 120);
+ 
+ 			/* Switch LOL MUX to DACL */
+@@ -2292,14 +2316,19 @@
+ 
+ 		break;
+ 	case SND_SOC_DAPM_PRE_PMD:
++		priv->dev_counter[DEVICE_LO] = 0;
+ 		/* Switch LOL MUX to open */
+ 		regmap_update_bits(priv->regmap, MT6359_AUDDEC_ANA_CON7,
+ 				   RG_AUDLOLMUXINPUTSEL_VAUDP32_MASK_SFT,
+ 				   LO_MUX_OPEN);
+ 		if (priv->mux_select[MUX_LO] == LO_MUX_L_DAC) {
+-			/* Disable Audio DAC */
+-			regmap_update_bits(priv->regmap, MT6359_AUDDEC_ANA_CON0,
+-					   0x000f, 0x0000);
++			/* Receiver must retain DACL when lineout is switched off. */
++			if (priv->dev_counter[DEVICE_RCV])
++				regmap_write(priv->regmap, MT6359_AUDDEC_ANA_CON9,
++					     0x0001);
++			else
++				regmap_update_bits(priv->regmap, MT6359_AUDDEC_ANA_CON0,
++						   0x000f, 0x0000);
+ 			/* Disable HP driver core circuits */
+ 			regmap_update_bits(priv->regmap, MT6359_AUDDEC_ANA_CON0,
+ 					   0x3 << 4, 0x0);
+@@ -2320,8 +2349,10 @@
+ 		regmap_update_bits(priv->regmap, MT6359_AUDDEC_ANA_CON7,
+ 				   RG_AUDLOLPWRUP_IBIAS_VAUDP32_MASK_SFT, 0x0);
+ 
+-		/* Disable AUD_ZCD */
+-		zcd_enable(priv, false, DEVICE_LO);
++		if (priv->dev_counter[DEVICE_RCV])
++			zcd_enable(priv, true, DEVICE_RCV);
++		else
++			zcd_enable(priv, false, DEVICE_LO);
+ 		break;
+ 	default:
+ 		break;

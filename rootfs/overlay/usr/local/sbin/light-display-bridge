@@ -1,0 +1,94 @@
+#!/usr/bin/python3
+# SPDX-License-Identifier: MIT
+"""Connect native Mir display power and physical power keys to repowerd."""
+import dbus
+import dbus.service
+import dbus.mainloop.glib
+from gi.repository import GLib
+import subprocess
+import json
+import os
+import struct
+import time
+from pathlib import Path
+D='com.lomiri.SystemCompositor.Display'
+P='com.lomiri.SystemCompositor.PowerButton'
+U='com.lomiri.SystemCompositor.UserActivity'
+POWER='/usr/local/libexec/light-mir-display-power'
+dbus.mainloop.glib.DBusGMainLoop(set_as_default=True)
+bus=dbus.SystemBus()
+names=[dbus.service.BusName(n,bus) for n in (D,P,U)]
+class Button(dbus.service.Object):
+ @dbus.service.signal(P,signature='')
+ def Press(self): pass
+ @dbus.service.signal(P,signature='')
+ def Release(self): pass
+ @dbus.service.method(P,in_signature='',out_signature='')
+ def ShortPress(self):
+  self.Press()
+  GLib.timeout_add(100,self.release)
+ def release(self):
+  self.Release()
+  return False
+class Activity(dbus.service.Object):
+ @dbus.service.signal(U,signature='i')
+ def Activity(self,kind): pass
+ @dbus.service.method(U,in_signature='',out_signature='')
+ def NotifyTouch(self):
+  # Ignore touch while fully off; restoring a dimmed screen is normal activity.
+  if display.screen_on:
+   self.Activity(dbus.Int32(0))
+class Display(dbus.service.Object):
+ screen_on=True
+ def modes(self):
+  result=subprocess.run([POWER,'query'],capture_output=True,text=True,check=True,timeout=8)
+  return json.loads(result.stdout.splitlines()[-1])['power_modes']
+ @dbus.service.method('org.freedesktop.DBus.Properties',in_signature='ss',out_signature='v')
+ def Get(self,interface,prop):
+  if interface==D and prop=='ActiveOutputs':
+   return dbus.Struct((dbus.Int32(len(self.modes())),dbus.Int32(0)),signature='ii',variant_level=1)
+  raise dbus.exceptions.DBusException('Unknown property')
+ @dbus.service.method(D,in_signature='s',out_signature='')
+ def TurnOn(self,filter): self.change('on',filter)
+ @dbus.service.method(D,in_signature='s',out_signature='')
+ def TurnOff(self,filter): self.change('off',filter)
+ def change(self,mode,filter):
+  if filter not in ('all','internal','external'): raise ValueError('Invalid display filter')
+  if filter=='external': return
+  subprocess.run([POWER,mode],check=True,timeout=12,capture_output=True)
+  self.screen_on = mode == 'on'
+  print('Display '+mode,flush=True)
+button=Button(bus,'/com/lomiri/SystemCompositor/PowerButton')
+display=Display(bus,'/com/lomiri/SystemCompositor/Display')
+activity=Activity(bus,'/com/lomiri/SystemCompositor/UserActivity')
+EVENT=struct.Struct('llHHi')
+last_activity=0.0
+pending_touch=False
+def touch_ready(fd,condition):
+ global last_activity,pending_touch
+ if condition & (GLib.IO_HUP | GLib.IO_ERR):
+  raise RuntimeError('Touch input disconnected')
+ try:
+  data=os.read(fd,EVENT.size*128)
+ except BlockingIOError:
+  return True
+ for _,_,kind,code,value in EVENT.iter_unpack(data):
+  if kind==3 or (kind==1 and code==330):
+   pending_touch=True
+  if kind==0 and code==0 and pending_touch:
+   pending_touch=False
+   now=time.monotonic()
+   if now-last_activity>=0.25:
+    activity.NotifyTouch()
+    last_activity=now
+ return True
+for name in Path('/sys/class/input').glob('event*/device/name'):
+ if name.read_text().strip()=='NVTCapacitiveTouchScreen':
+  node='/dev/input/'+name.parents[1].name
+  touch_fd=os.open(node,os.O_RDONLY|os.O_NONBLOCK)
+  GLib.io_add_watch(touch_fd,GLib.IO_IN|GLib.IO_HUP|GLib.IO_ERR,touch_ready)
+  print('Monitoring touch activity on '+node,flush=True)
+  break
+else:
+ raise RuntimeError('Touch input not found')
+GLib.MainLoop().run()

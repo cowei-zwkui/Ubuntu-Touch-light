@@ -1,0 +1,9 @@
+{
+  "Package": "lxtask",
+  "Version": "0.1.10-2build2",
+  "Filename": "pool/universe/l/lxtask/lxtask_0.1.10-2build2_arm64.deb",
+  "Size": "63210",
+  "SHA256": "b4d0fb0bf90a1b8a2f3e0d439d114bc43bf8a5369e466a3f5548ad96dad47d20",
+  "Depends": "libc6 (>= 2.38), libglib2.0-0t64 (>= 2.14.0), libgtk-3-0t64 (>= 3.0.0)",
+  "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/l/lxtask/lxtask_0.1.10-2build2_arm64.deb"
+}

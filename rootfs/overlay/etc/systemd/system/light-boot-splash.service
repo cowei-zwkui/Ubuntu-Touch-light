@@ -1,0 +1,11 @@
+[Unit]
+Description=Ubuntu Touch animated boot splash
+After=light-gpu.service systemd-udev-trigger.service
+Wants=light-gpu.service
+Before=light-lomiri.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/light-boot-splash
+TimeoutStartSec=12
+RemainAfterExit=yes

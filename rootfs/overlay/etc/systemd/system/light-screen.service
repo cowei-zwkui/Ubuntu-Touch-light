@@ -1,0 +1,12 @@
+[Unit]
+Description=Short power-key display control for native Redmi light
+After=systemd-udev-trigger.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/light-screen watch
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

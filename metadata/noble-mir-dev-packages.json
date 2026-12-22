@@ -1,0 +1,50 @@
+[
+  {
+    "Package": "libmir1client-dev",
+    "Version": "1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d",
+    "Filename": "pool/main/m/mir1/libmir1client-dev_1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d_arm64.deb",
+    "Size": "70704",
+    "SHA256": "0b85b379e00ae51fec10627a1903fe93cf79f7310c141ed6b3100cd1bc5077a8",
+    "Depends": "libmir1client9 (= 1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d), libmir1common-dev (= 1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d), libmir1cookie-dev (= 1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d), libprotobuf-dev (>= 2.4.1)"
+  },
+  {
+    "Package": "libmir1common-dev",
+    "Version": "1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d",
+    "Filename": "pool/main/m/mir1/libmir1common-dev_1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d_arm64.deb",
+    "Size": "37120",
+    "SHA256": "261b6370ee97f0058c8fa745a50693116309aadca91b1e21a7b0c01c1b0ab25b",
+    "Depends": "libmir1common7 (= 1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d), libmir1core-dev (= 1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d), libprotobuf-dev (>= 2.4.1), libxkbcommon-dev"
+  },
+  {
+    "Package": "libmir1core-dev",
+    "Version": "1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d",
+    "Filename": "pool/main/m/mir1/libmir1core-dev_1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d_arm64.deb",
+    "Size": "38794",
+    "SHA256": "c0ca1a93d11d218de8d2c0a76aeecb3d7f52ea0219fad976a752faabbe866189",
+    "Depends": "libmir1core1 (= 1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d)"
+  },
+  {
+    "Package": "libmir1server-dev",
+    "Version": "1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d",
+    "Filename": "pool/main/m/mir1/libmir1server-dev_1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d_arm64.deb",
+    "Size": "53538",
+    "SHA256": "f2357cf1533f0ae604f0a4e0c40d1697685fa976e0dba16c135411b9bcc73878",
+    "Depends": "libmir1server53 (= 1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d), libmir1platform-dev (= 1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d), libmir1common-dev (= 1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d), libglm-dev, uuid-dev"
+  },
+  {
+    "Package": "libmir1platform-dev",
+    "Version": "1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d",
+    "Filename": "pool/main/m/mir1/libmir1platform-dev_1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d_arm64.deb",
+    "Size": "51754",
+    "SHA256": "03965a0042896e60c2bc54a08e66d06b0c8e59a4926e707a56d094472eb10e06",
+    "Depends": "libmir1platform18 (= 1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d), libmir1common-dev (= 1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d), libboost-program-options-dev"
+  },
+  {
+    "Package": "libmir1renderer-dev",
+    "Version": "1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d",
+    "Filename": "pool/main/m/mir1/libmir1renderer-dev_1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d_arm64.deb",
+    "Size": "26704",
+    "SHA256": "23da1581a4a215233a070d062f9803d31ad31b5e60b7a0d840383ebed663e40f",
+    "Depends": "libmir1common-dev (= 1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d), libmir1platform-dev (= 1.8.3-0ubports1+0~20260922183534.3+ubports24.04.2~1.gbp5e637d)"
+  }
+]

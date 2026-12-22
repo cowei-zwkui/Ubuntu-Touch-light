@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Control Redmi light charging using the displayed battery percentage."""
+import argparse
+import configparser
+import fcntl
+import json
+import os
+from pathlib import Path
+import signal
+import threading
+import time
+
+CONFIG = Path('/etc/light-charge-guard.conf')
+DIRECTORY = Path('/var/lib/light-charge-guard')
+STATE = DIRECTORY / 'state.json'
+BATTERY = Path('/sys/class/power_supply/battery')
+# UPower uses this battery capacity for the percentage shown by Lomiri.
+DISPLAY_CAPACITY = BATTERY / 'capacity'
+CONTROL = BATTERY / 'input_suspend'
+POWER_PATH = Path('/proc/mtk_battery_cmd/en_power_path')
+CHARGER_COMMAND = Path('/proc/mtk_battery_cmd/current_cmd')
+OBSERVATION = Path('/run/light-charge-guard/observation.json')
+EXPECTED_NODE = Path('/sys/devices/platform/battery/power_supply/battery/input_suspend')
+
+
+def thresholds(low, high, interval):
+    if not (1 <= low < high <= 100 and 5 <= interval <= 300):
+        raise ValueError('Require 1 <= start_below < stop_at <= 100; check_seconds 5..300')
+    return low, high, interval
+
+
+def settings():
+    cfg = configparser.ConfigParser()
+    if not cfg.read(CONFIG):
+        raise ValueError(f'Missing {CONFIG}')
+    return thresholds(cfg.getint('charge', 'start_below'),
+                      cfg.getint('charge', 'stop_at'),
+                      cfg.getint('charge', 'check_seconds'))
+
+
+def decide(capacity, previous, low, high):
+    if not 0 <= capacity <= 100:
+        raise ValueError('Battery capacity outside 0..100')
+    if capacity < low:
+        return True
+    if capacity >= high:
+        return False
+    # On a first install in the middle band, wait until below the low limit.
+    return previous if isinstance(previous, bool) else False
+
+
+def set_allowed(allowed):
+    if CONTROL.resolve(strict=True) != EXPECTED_NODE:
+        raise RuntimeError('This control backend is only verified on native Redmi light')
+    wanted = '0' if allowed else '1'
+    current = CONTROL.read_text().strip()
+    if current not in ('0', '1'):
+        raise RuntimeError('Unexpected input_suspend value')
+    # The charger driver may re-enable hardware without clearing input_suspend.
+    power_path = POWER_PATH.read_text().strip()
+    expected_path = '1' if allowed else '0'
+    unlimited, disabled = map(int, CHARGER_COMMAND.read_text().split())
+    expected_disabled = 0 if allowed else 1
+    changed = False
+    # Set the charger algorithm's persistent inhibit before disconnecting input.
+    if not allowed and disabled != expected_disabled:
+        CHARGER_COMMAND.write_text(f'{unlimited} 1\n')
+        changed = True
+    if current != wanted or power_path != expected_path:
+        CONTROL.write_text(wanted + '\n')
+        if CONTROL.read_text().strip() != wanted:
+            raise RuntimeError('input_suspend readback failed')
+        if POWER_PATH.read_text().strip() != expected_path:
+            raise RuntimeError('Hardware power path readback failed')
+        changed = True
+    if allowed and disabled != expected_disabled:
+        CHARGER_COMMAND.write_text(f'{unlimited} 0\n')
+        changed = True
+    if int(CHARGER_COMMAND.read_text().split()[1]) != expected_disabled:
+        raise RuntimeError('Charger algorithm inhibit readback failed')
+    return changed
+
+
+def save_state(allowed):
+    DIRECTORY.mkdir(mode=0o700, parents=True, exist_ok=True)
+    temp = STATE.with_suffix('.new')
+    temp.write_text(json.dumps({'allow_charging': allowed}) + '\n')
+    temp.chmod(0o600)
+    temp.replace(STATE)
+
+
+def watch():
+    low, high, interval = settings()
+    DIRECTORY.mkdir(mode=0o700, parents=True, exist_ok=True)
+    with (DIRECTORY / 'lock').open('w') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        try:
+            previous = json.loads(STATE.read_text()).get('allow_charging')
+        except (OSError, ValueError, AttributeError):
+            previous = None
+        stop = threading.Event()
+        for signum in (signal.SIGTERM, signal.SIGINT):
+            signal.signal(signum, lambda *_: stop.set())
+        print(f'Charge guard: display battery percentage, start below {low}%, '
+              f'stop at {high}%, every {interval}s.', flush=True)
+        first = True
+        while not stop.is_set():
+            low, high, interval = settings()
+            capacity = int(DISPLAY_CAPACITY.read_text())
+            allowed = decide(capacity, previous, low, high)
+            changed = set_allowed(allowed)
+            OBSERVATION.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+            temp = OBSERVATION.with_suffix('.new')
+            temp.write_text(json.dumps({'timestamp': time.time(), 'capacity': capacity,
+                                       'allow_charging': allowed,
+                                       'input_suspend': int(CONTROL.read_text()),
+                                       'power_path_enabled': int(POWER_PATH.read_text()),
+                                       'charger_inhibited': int(CHARGER_COMMAND.read_text().split()[1])}) + '\n')
+            temp.replace(OBSERVATION)
+            if first or changed or allowed != previous:
+                save_state(allowed)
+                print(f'{capacity}%: charging {"permitted" if allowed else "paused"} '
+                      f'(input_suspend={0 if allowed else 1}).', flush=True)
+            previous, first = allowed, False
+            stop.wait(interval)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest='action', required=True)
+    commands.add_parser('watch', help='Daemon; managed by light-charge-guard.service')
+    commands.add_parser('status', help='Print thresholds and actual kernel state')
+    commands.add_parser('release', help='Release software pause; stop the service first')
+    config = commands.add_parser('set', help='Set start-below and stop-at percentages')
+    config.add_argument('low', type=int)
+    config.add_argument('high', type=int)
+    args = parser.parse_args()
+    if args.action == 'status':
+        low, high, interval = settings()
+        print(json.dumps({'start_below': low, 'stop_at': high, 'check_seconds': interval,
+                          'capacity_source': 'display',
+                          'capacity': int(DISPLAY_CAPACITY.read_text()),
+                          'input_suspend': int(CONTROL.read_text()),
+                          'power_path_enabled': int(POWER_PATH.read_text()),
+                          'charger_inhibited': int(CHARGER_COMMAND.read_text().split()[1]),
+                          'observation': json.loads(OBSERVATION.read_text()) if OBSERVATION.exists() else None,
+                          'battery_status': (BATTERY / 'status').read_text().strip()}, indent=2))
+        return
+    if os.geteuid() != 0:
+        parser.error('This action requires root')
+    if args.action == 'set':
+        _, _, interval = settings()
+        thresholds(args.low, args.high, interval)
+        temp = CONFIG.with_suffix('.new')
+        temp.write_text(f'[charge]\nstart_below = {args.low}\nstop_at = {args.high}\ncheck_seconds = {interval}\n')
+        temp.chmod(0o644)
+        temp.replace(CONFIG)
+        print(f'Start below {args.low}%, stop at {args.high}%; applied at next check.')
+    elif args.action == 'release':
+        set_allowed(True)
+        print('Software charge pause released; normal kernel charging policy applies.')
+    else:
+        watch()
+
+
+if __name__ == '__main__':
+    main()

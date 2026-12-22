@@ -1,0 +1,13 @@
+[Unit]
+Description=Native Mir display and repowerd bridge
+After=light-lomiri.service
+Wants=light-lomiri.service
+Before=light-screen.service
+[Service]
+Type=dbus
+BusName=com.lomiri.SystemCompositor.Display
+ExecStart=/usr/local/sbin/light-display-bridge
+Restart=on-failure
+RestartSec=2
+[Install]
+WantedBy=graphical.target

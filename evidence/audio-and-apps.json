@@ -1,0 +1,103 @@
+{
+  "date": "2026-11-15",
+  "kernel": "4.19.325-perf",
+  "speaker": {
+    "amplifier": "SpkrLeft Sia81xx",
+    "playback_channels": 1,
+    "independent_earpiece_controls": [
+      "RCV Mux",
+      "Handset_PGA_GAIN"
+    ],
+    "user_heard_test_tone": true
+  },
+  "native_pulse_sink": "alsa_output.platform-sound.HiFi__hw_mt6833mt6359_0__sink",
+  "native_qt5_audio_end_of_media": true,
+  "fixed_app_startup": [
+    "calculator.ubports",
+    "calendar.ubports",
+    "clock.ubports",
+    "gallery.ubports",
+    "music.ubports"
+  ],
+  "app_interaction_user_confirmation": "pending",
+  "normal_reboot_verification": {
+    "native_alsa_default_sink": true,
+    "audio_bridge_active": true,
+    "pulseaudio_trust_store_active": true,
+    "sound_indicator_active": true,
+    "media_environment_persisted": true,
+    "receiver_mux_open": true,
+    "lomiri_restarts": 0,
+    "keyboard_service_active": true,
+    "charge_guard_active": true,
+    "charge_percent": 89,
+    "input_suspend": 1
+  },
+  "microphone_and_jack_tested": false,
+  "camera_working": false,
+  "camera_blockers": [
+    "No native V4L2 sensor capture node",
+    "No running matching Android camera HAL/service",
+    "libaalcamera enumeration: libcamera_compat_layer.so not found, segmentation fault"
+  ],
+  "files": {
+    "etc/systemd/system/light-audio-session.service": "02eeb55f51aef234b8d9741d1984a54f1207d0bf833987bf076a60bf91f73631",
+    "etc/systemd/system/light-lomiri.service.d/75-light-audio.conf": "39120656aac6b6a28da85e3e4715314f601c3fd1be4fc55a8056dae6b50abbaa",
+    "etc/udev/rules.d/99-light-native-alsa.rules": "f82da605a35420709680c65d440a1e07e562825920f60d80f4ab27212e7ead47",
+    "etc/environment.d/75-light-native-media.conf": "b5779b36bcf00bf468cba4f6d28c98a927bbdcd8a15e6d90a2f7f104069c556c",
+    "usr/share/apparmor/hardware/graphics.d/90-light-native-mesa": "33d811713ab1ce5729fbfc42a4ac0cd45f0589cb58994eb7c951b7dfd8f1858c",
+    "usr/share/alsa/ucm2/conf.d/mt6833-mt6359/mt6833-mt6359.conf": "6f8334c8e32df11e21a5a4dabc3aea335640e0df82f6979925bb0261b1490f74",
+    "usr/share/alsa/ucm2/conf.d/mt6833-mt6359/HiFi.conf": "38857ac0cfa27618688aa0f0ecba02ec77d74ef7022cdb3b1ea63909f2b0bd54"
+  },
+  "earpiece_experiment": {
+    "single_earpiece_audible": true,
+    "earpiece_gain_index": 18,
+    "earpiece_gain_db": -10,
+    "simultaneous_output_user_report": "noise",
+    "simultaneous_output_enabled": false,
+    "original_controls_restored": true,
+    "driver_observation": "Receiver and LINEOUT L use DACL; event handlers rewrite shared DAC settings; AIF2 has no machine playback backend"
+  },
+  "post_reboot_app_startup": [
+    {
+      "app": "calculator.ubports_calculator_4.1.0",
+      "state": [
+        "ExecMainStatus=0",
+        "ActiveState=active",
+        "SubState=running"
+      ]
+    },
+    {
+      "app": "calendar.ubports_calendar_1.3.1",
+      "state": [
+        "ExecMainStatus=0",
+        "ActiveState=active",
+        "SubState=running"
+      ]
+    },
+    {
+      "app": "gallery.ubports_gallery_3.2.0",
+      "state": [
+        "ExecMainStatus=0",
+        "ActiveState=active",
+        "SubState=running"
+      ]
+    },
+    {
+      "app": "music.ubports_music_3.3.0",
+      "state": [
+        "ExecMainStatus=0",
+        "ActiveState=active",
+        "SubState=running"
+      ]
+    },
+    {
+      "app": "clock.ubports_clock_4.1.1",
+      "state": [
+        "ExecMainStatus=0",
+        "ActiveState=active",
+        "SubState=running"
+      ]
+    }
+  ]
+}

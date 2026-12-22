@@ -1,0 +1,19 @@
+{
+  "package": "lxtask",
+  "version": "0.1.10-2build2",
+  "display_name": "Task Manager",
+  "desktop_id": "lxtask",
+  "backend": "GTK3 on Xwayland",
+  "scale": 2,
+  "runs_as": "phablet",
+  "user_confirmed": [
+    "CPU and memory refresh",
+    "Process list scrolling",
+    "Quit and relaunch from icon"
+  ],
+  "single_entry_verified": true,
+  "original_desktop_diverted": true,
+  "desktop_path": "/usr/share/applications/lxtask.desktop",
+  "custom_absolute_svg_icon": true,
+  "icon_restored_user_confirmed": true
+}

@@ -1,0 +1,25 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+set -eu
+prefix=/opt/light-angelfish-qt6
+export XDG_CONFIG_HOME="$HOME/.config/light-angelfish-qt6"
+export XDG_DATA_HOME="$HOME/.local/share/light-angelfish-qt6"
+export XDG_CACHE_HOME="$HOME/.cache/light-angelfish-qt6"
+export QML_IMPORT_PATH="$prefix/usr/lib/aarch64-linux-gnu/qt6/qml"
+export LD_LIBRARY_PATH="$prefix/usr/lib/aarch64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export QML2_IMPORT_PATH="$prefix/usr/lib/aarch64-linux-gnu/qt6/qml${QML2_IMPORT_PATH:+:$QML2_IMPORT_PATH}"
+export QT_PLUGIN_PATH="$prefix/usr/lib/aarch64-linux-gnu/qt6/plugins${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}"
+export XDG_DATA_DIRS="$prefix/usr/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+export QT_QPA_PLATFORM=wayland
+export QT_WAYLAND_DISABLE_WINDOWDECORATION=1
+export QT_IM_MODULE=maliit
+export MALIIT_FORCE_DBUS_CONNECTION=1
+export QT_QUICK_CONTROLS_MOBILE=1
+export PLASMA_MOBILE=1
+export QT_SCALE_FACTOR=2
+export QT_SCALE_FACTOR_ROUNDING_POLICY=PassThrough
+export QT_VULKAN_LIB=/usr/lib/light-browser-native/libvulkan.so.1
+export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
+export MESA_SHADER_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/angelfish"
+mkdir -p "$MESA_SHADER_CACHE_DIR"
+exec "$prefix/usr/bin/angelfish" "$@"

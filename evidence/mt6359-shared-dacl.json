@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-15",
+  "kernel_release": "4.19.325-perf",
+  "build_marker": "light-audio@light #2",
+  "source_patch": "../kernel/patches/0002-mt6359-shared-dacl.patch",
+  "checkpatch": "0 errors, 0 warnings; --no-signoff used; no invented DCO signature",
+  "native_boot_accepted": true,
+  "normal_boot_verified": true,
+  "module_required_crc_changes": 0,
+  "built_in_export_crc_changes": 0,
+  "user_observations": [
+    "Earpiece alone produces sound, quieter at -10dB",
+    "Mixed test tone with both outputs still described as noise",
+    "With real video muted, noise comes from bottom loudspeaker and disappears after restoring the route",
+    "User reports current sound from top and bottom is clean, but enabling an additional route introduces noise"
+  ],
+  "simultaneous_route_registers": {
+    "CON0": "0x3009",
+    "CON6": "0x009b",
+    "CON7": "0x0117",
+    "CON9": "0xf201"
+  },
+  "preserved_route_registers": {
+    "receiver_mux": "Open",
+    "lineout_mux": "Playback_L_DAC",
+    "CON0": "0x3009",
+    "CON6": "0x0090",
+    "CON7": "0x0117",
+    "CON9": "0xf200"
+  },
+  "persistent_dual_route_enabled": false,
+  "stereo_verified": false,
+  "native_volume_control": {
+    "symptom": "Volume keys and slider move but native sink remains 100%",
+    "fix": "Keep stock Touch config, restore native device volumes, unload optional Pulse D-Bus extension so Ayatana falls back to master sink control",
+    "user_confirmed_hardware_keys": true,
+    "user_confirmed_slider": true,
+    "user_confirmed_zero_volume_silence": true,
+    "gaction_30_percent_native_sink_percent": 30,
+    "normal_reboot_verification": {
+      "custom_pulse_script_loaded": true,
+      "native_device_restore_loaded": true,
+      "pulse_dbus_protocol_unloaded": true,
+      "native_sound_services_active": true
+    },
+    "service_restart_27_percent_preserved": true,
+    "original_volume_restored_after_test": true
+  },
+  "unchanged_module_files": 26
+}

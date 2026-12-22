@@ -1,0 +1,15 @@
+light:
+  Names:
+    - MT6833
+    - light
+  PrettyName: Redmi Note 11E
+  DeviceType: phone
+  DriverType: linux
+  GridUnit: 18
+  WebkitDpr: 2
+  PrimaryOrientation: Portrait
+  SupportedOrientations:
+    - Portrait
+    - Landscape
+    - InvertedLandscape
+  BacklightSysfsPath: /sys/class/backlight/lcd-backlight

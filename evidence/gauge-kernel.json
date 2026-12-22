@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-07",
+  "kernel": "4.19.325-perf #3 (light-gauge@light)",
+  "kernel_sha256": "c2b344f697c7c58873d3eede58d61af4da1998fbc2c85da32e67456302a64e69",
+  "trial_boot_verified": true,
+  "normal_boot_verified": true,
+  "validated_builtin_symbols": 12488,
+  "installed_modules": 26,
+  "unique_module_imported_symbols": 784,
+  "gauge_steps_tenth_mAh": [503, 503],
+  "battery_after_normal_boot": {
+    "display_percent": 94,
+    "input_suspend": 1,
+    "power_path_enabled": 0,
+    "charger_inhibited": 1
+  },
+  "full_display_30_to_80_cycle_verified": false,
+  "active_services": ["light-lomiri", "light-keyboard", "thunder-wmt-wifi", "light-audio-session", "light-charge-guard", "ssh"]
+}

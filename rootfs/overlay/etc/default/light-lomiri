@@ -1,0 +1,17 @@
+HOME=/home/phablet
+DEVICEINFO_DEVICE_NAME=light
+USER=phablet
+LOGNAME=phablet
+XDG_RUNTIME_DIR=/run/user/32011
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/32011/bus
+XDG_SESSION_TYPE=wayland
+XDG_SESSION_DESKTOP=Lomiri
+XDG_CURRENT_DESKTOP=Lomiri
+XDG_SEAT=seat0
+WAYLAND_DISPLAY=wayland-0
+GRID_UNIT_PX=18
+__EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
+MIR_SERVER_PLATFORM_GRAPHICS_LIB=/usr/lib/aarch64-linux-gnu/mir1/server-platform/graphics-mesa-kms.so.16
+MIR_SERVER_PLATFORM_INPUT_LIB=/usr/lib/aarch64-linux-gnu/mir1/server-platform/input-evdev.so.7
+MIR_SERVER_CONSOLE_PROVIDER=none
+MIR_SERVER_CURSOR=null

@@ -1,0 +1,1258 @@
+{
+  "packages": [
+    {
+      "Package": "angelfish",
+      "Version": "24.12.3-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "91b771eb172af16607ebd6e11f8a10d3f2086bafa6d66d5f6df0a6d7e6a92e9a",
+      "Size": "422494",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/a/angelfish/angelfish_24.12.3-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "qml6-module-org-kde-kirigami",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "f72b823e5d79d4ffa5e7b92079ddfd7b18ce258a0e11b0311e50ae3f90fed1bc",
+      "Size": "116768",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kirigami/qml6-module-org-kde-kirigami_6.12.0-0ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libkirigami6",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "978f7b329d4d312b48517a95122e851e3114f5375909fd3d48ecb7bff1060893",
+      "Size": "206992",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kirigami/libkirigami6_6.12.0-0ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libkirigami-data",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "all",
+      "SHA256": "b413756ad99615249dbd3c82757a8644646ce8b6b42a12b0f4d19958de202672",
+      "Size": "38918",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kirigami/libkirigami-data_6.12.0-0ubuntu2_all.deb"
+    },
+    {
+      "Package": "libkirigamiplatform6",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "9cab5d148630dbcf9f28710950a3680aec867661bde888b65aff3287c1d16e4d",
+      "Size": "102926",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kirigami/libkirigamiplatform6_6.12.0-0ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libkirigamidelegates6",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "811486f6f42694e6819b16d02c6bce5d159bdb47460635aeebacc04a9de9718c",
+      "Size": "43140",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kirigami/libkirigamidelegates6_6.12.0-0ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libkirigamidialogs6",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "792cd9a4210e263e18a55efef366d12967a7a299da905b828dc362bb0ddd2ec4",
+      "Size": "61232",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kirigami/libkirigamidialogs6_6.12.0-0ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libkirigamilayouts6",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "a8f7116fd0c27acb95f6f2b5a28d3935a5541e45d311ddc161d66784a3311e5b",
+      "Size": "134510",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kirigami/libkirigamilayouts6_6.12.0-0ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libkirigamiprimitives6",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "69943a186c5c92a06b31a4e2f0771aa2c04ecaddd28effa39a824b69df14a21c",
+      "Size": "102766",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kirigami/libkirigamiprimitives6_6.12.0-0ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libkirigamiprivate6",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "3aa0b0d39554b7c0e61bd85347b9c3ab194044ba7d0e2e3cd895d34b1ccb1a84",
+      "Size": "22440",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kirigami/libkirigamiprivate6_6.12.0-0ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "qml6-module-org-kde-kirigamiaddons-delegates",
+      "Version": "1.7.0-1build2",
+      "Architecture": "arm64",
+      "SHA256": "f2956f39f6d8d5e1be6debc5c64ef6f9acd04c227a4a4976f80c9c4bd135045c",
+      "Size": "55372",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kirigami-addons/qml6-module-org-kde-kirigamiaddons-delegates_1.7.0-1build2_arm64.deb"
+    },
+    {
+      "Package": "kirigami-addons-data",
+      "Version": "1.7.0-1build2",
+      "Architecture": "all",
+      "SHA256": "775e2cd352bbba7bd09c69ae03fb44a575c18607ea590f7bd9e69e17b238f941",
+      "Size": "333490",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kirigami-addons/kirigami-addons-data_1.7.0-1build2_all.deb"
+    },
+    {
+      "Package": "qml6-module-org-kde-kirigamiaddons-treeview",
+      "Version": "1.7.0-1build2",
+      "Architecture": "arm64",
+      "SHA256": "809ca3831bd7d80f1ecff14e3d81261ed8ec4d306a55d1748bc6c55aec44a1d1",
+      "Size": "40452",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kirigami-addons/qml6-module-org-kde-kirigamiaddons-treeview_1.7.0-1build2_arm64.deb"
+    },
+    {
+      "Package": "qml6-module-org-kde-desktop",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "f037221a272a08264b840491ed220da9f5e2b878ef10e9c1f7785ab89f961247",
+      "Size": "479380",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-qqc2-desktop-style/qml6-module-org-kde-desktop_6.12.0-0ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libkf6qqc2desktopstyle-data",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "all",
+      "SHA256": "cd37ecf82db4ea311f1c5dfa45980c9383586d29e2f7fd75c6b16f1a27ac30d4",
+      "Size": "16008",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-qqc2-desktop-style/libkf6qqc2desktopstyle-data_6.12.0-0ubuntu2_all.deb"
+    },
+    {
+      "Package": "qml6-module-org-kde-sonnet",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "94100a0f7d65a55ab135af4bb3ac23c6e4e1b08e26d226ee40f771a607bb5519",
+      "Size": "25978",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-sonnet/qml6-module-org-kde-sonnet_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6sonnetcore6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "2bc0826dd49b8f140ed9cfeb1555f701e5b5bfb0be359c32118aa31e4a2f65ff",
+      "Size": "163884",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-sonnet/libkf6sonnetcore6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6sonnet-data",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "all",
+      "SHA256": "df3d33749a3d594c037e2c46d3e5b118d9e1179b31c749b2c7fa45c84e3df91f",
+      "Size": "116856",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-sonnet/libkf6sonnet-data_6.12.0-0ubuntu1_all.deb"
+    },
+    {
+      "Package": "libkf6colorscheme6",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "7f24399c556acab8b48ca5c980b7302fbf74ad30853c3900dbfc704e059db26f",
+      "Size": "35494",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kcolorscheme/libkf6colorscheme6_6.12.0-0ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libkf6colorscheme-data",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "all",
+      "SHA256": "fa659b5a3f93b49e492d345e5263a679a82ac766e44ac6143ae6c3096b8c665b",
+      "Size": "10052",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kcolorscheme/libkf6colorscheme-data_6.12.0-0ubuntu2_all.deb"
+    },
+    {
+      "Package": "libkf6configcore6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "d1d9f5900b25b64ca9c7c89803f4a4dc59fda2fdd759e663f764094e1ecd520a",
+      "Size": "172518",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kconfig/libkf6configcore6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6config-data",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "all",
+      "SHA256": "a523ee27f71d78644ba6dff622bf340f496cbc1a32393dace83cbfa2866f2154",
+      "Size": "163898",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kconfig/libkf6config-data_6.12.0-0ubuntu1_all.deb"
+    },
+    {
+      "Package": "libkf6configgui6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "434b71a72e1d071fd6c86f5742f5196b687fa07e985eb63584b2500406650d67",
+      "Size": "70976",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kconfig/libkf6configgui6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6guiaddons6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "6de8fad3cb1015190e855f9d05970b8e0f6ec9531731462eecc73f5baf12bae8",
+      "Size": "120910",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kguiaddons/libkf6guiaddons6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6guiaddons-data",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "all",
+      "SHA256": "829ca10b68322f61b764fc925b8d1b3325c6189ff2fd70789e28a90cb80f244e",
+      "Size": "11044",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kguiaddons/libkf6guiaddons-data_6.12.0-0ubuntu1_all.deb"
+    },
+    {
+      "Package": "libkf6i18n6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "29df4a7a544ef0af85b1cb21cba2389697828a23fa746d219f5b8b8b1d8a1aaf",
+      "Size": "183916",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-ki18n/libkf6i18n6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6i18n-data",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "all",
+      "SHA256": "8b9da2f52269bf22a07d86856010b66ccdd9793f5a59e212fb053fdb8eaa6906",
+      "Size": "1210520",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-ki18n/libkf6i18n-data_6.12.0-0ubuntu1_all.deb"
+    },
+    {
+      "Package": "libkf6iconthemes6",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "99d61f62ee36150fb82a27fee5ef80748212974a56e394db69d2d90c33f7085a",
+      "Size": "89066",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kiconthemes/libkf6iconthemes6_6.12.0-0ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libkf6iconthemes-data",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "all",
+      "SHA256": "1a05e1823fcce356afd0d7317521dcdd233fca3a3b2388c2c3fec1308614734a",
+      "Size": "35236",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kiconthemes/libkf6iconthemes-data_6.12.0-0ubuntu2_all.deb"
+    },
+    {
+      "Package": "libkf6archive6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "c43cd5d295b901cd6316c468b2d3188f5802ec0a604f9234746fc4b4ba2ea59f",
+      "Size": "102702",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-karchive/libkf6archive6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6archive-data",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "all",
+      "SHA256": "dd69e88f2426f34a813034d524eb9da73b5bae1b9463610703a92800c3874cf2",
+      "Size": "71212",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-karchive/libkf6archive-data_6.12.0-0ubuntu1_all.deb"
+    },
+    {
+      "Package": "libkf6breezeicons6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "aca043c59ab53a3826d116cfec27ce815a3704a6c1ac0bc599973b621ffe3566",
+      "Size": "3141930",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-breeze-icons/libkf6breezeicons6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "qml6-module-org-kde-kitemmodels",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "e885d2f5904e9e4a492f4df91f319414f7ee6f3dadbdfba443858ff218af5b04",
+      "Size": "33222",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kitemmodels/qml6-module-org-kde-kitemmodels_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6itemmodels6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "3b512132b1ad8c6f280651a5dcc107bcca276d426215cc1ceea0b1706f79347d",
+      "Size": "127546",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kitemmodels/libkf6itemmodels6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "qml6-module-org-kde-kirigamiaddons-formcard",
+      "Version": "1.7.0-1build2",
+      "Architecture": "arm64",
+      "SHA256": "9888253a25353ab8d2186f32a7f94c8b16ea9b20a1b456890039608f4af9bda6",
+      "Size": "200466",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kirigami-addons/qml6-module-org-kde-kirigamiaddons-formcard_1.7.0-1build2_arm64.deb"
+    },
+    {
+      "Package": "qml6-module-org-kde-coreaddons",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "fb94c25e816a681250213a14bbd7888aeb3e6d4c4e26f8c1fb71e0ef9237fb54",
+      "Size": "28370",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kcoreaddons/qml6-module-org-kde-coreaddons_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6coreaddons6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "11731cce499b58f7ec87411ab6a88145ad143859b145637c299259d51ef08767",
+      "Size": "311072",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kcoreaddons/libkf6coreaddons6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6coreaddons-data",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "all",
+      "SHA256": "088dc803989b220799b9afcf4ef2f162d113be8e37104b15b849a114d20a3405",
+      "Size": "144840",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kcoreaddons/libkf6coreaddons-data_6.12.0-0ubuntu1_all.deb"
+    },
+    {
+      "Package": "qml6-module-org-kde-kirigamiaddons-components",
+      "Version": "1.7.0-1build2",
+      "Architecture": "arm64",
+      "SHA256": "f457b01f1ddf91e74175b781f8d7acf776af4da8cce3f6f7dae82bb5179b0e0e",
+      "Size": "178708",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kirigami-addons/qml6-module-org-kde-kirigamiaddons-components_1.7.0-1build2_arm64.deb"
+    },
+    {
+      "Package": "qml6-module-org-kde-kirigamiaddons-datetime",
+      "Version": "1.7.0-1build2",
+      "Architecture": "arm64",
+      "SHA256": "62f39803c314b2bc522c87e918ae55fac363e1a119832bd86bdb87ff8745692f",
+      "Size": "80194",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kirigami-addons/qml6-module-org-kde-kirigamiaddons-datetime_1.7.0-1build2_arm64.deb"
+    },
+    {
+      "Package": "qml6-module-qt-labs-platform",
+      "Version": "6.8.3+dfsg-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "fd6c1e45350e80351c0f85ecacc38d7692406f16b8042378b3c4da7c172b3d52",
+      "Size": "17234",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/q/qt6-declarative/qml6-module-qt-labs-platform_6.8.3+dfsg-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libqt6labsplatform6",
+      "Version": "6.8.3+dfsg-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "df8929575876dc781aec033bcf2d5a6e71149daeb04da142826ea92a6754bb3c",
+      "Size": "104968",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/q/qt6-declarative/libqt6labsplatform6_6.8.3+dfsg-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "qml6-module-org-kde-kirigamiaddons-labs-components",
+      "Version": "1.7.0-1build2",
+      "Architecture": "arm64",
+      "SHA256": "8dfe78ad6e309a182a0284588ac8b9e7d60ec365a08939c09b80397042b128f2",
+      "Size": "127764",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kirigami-addons/qml6-module-org-kde-kirigamiaddons-labs-components_1.7.0-1build2_arm64.deb"
+    },
+    {
+      "Package": "qml6-module-qtmultimedia",
+      "Version": "6.8.3-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "4193bcda3b5ea32a233fdcc9163c5ac8cc15039fb6467b2ca032d556773226c6",
+      "Size": "96844",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/q/qt6-multimedia/qml6-module-qtmultimedia_6.8.3-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libqt6multimedia6",
+      "Version": "6.8.3-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "1127261f8afb67a29a4d0d41bc1ca19a18fb775a0f071f62c64b5c1d32fef1a9",
+      "Size": "641002",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/q/qt6-multimedia/libqt6multimedia6_6.8.3-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libavcodec61",
+      "Version": "7:7.1.1-1ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "75191076a185030a36f7eb14d0e4fcdc9dc4886fe4b3d24ee9592de95958c4b6",
+      "Size": "6221812",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/f/ffmpeg/libavcodec61_7.1.1-1ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libavutil59",
+      "Version": "7:7.1.1-1ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "f5842d5080945aea76d9fcd99609392807e5179eed6cb5fa13147ad85cf76105",
+      "Size": "401866",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/f/ffmpeg/libavutil59_7.1.1-1ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libva-drm2",
+      "Version": "2.22.0-3ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "3ef37a2c36ab5bc885f59eae42d6a89b53c777d520fb1dab03c1d198b0b03ec7",
+      "Size": "7172",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/main/libv/libva/libva-drm2_2.22.0-3ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libva2",
+      "Version": "2.22.0-3ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "4bd0af80df9132e8067c9b646f9e49c39ceac82a5ad610431fa9def982fec9ef",
+      "Size": "73322",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/main/libv/libva/libva2_2.22.0-3ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libva-x11-2",
+      "Version": "2.22.0-3ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "b6958a514f7986fa6921a0e3fb7090b76150b74652d907c6bcb23be103e3f1d6",
+      "Size": "12260",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/libv/libva/libva-x11-2_2.22.0-3ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libjxl0.11",
+      "Version": "0.11.1-4",
+      "Architecture": "arm64",
+      "SHA256": "27afb5606dbf0bb3c53865a8d699aaea98ea2ecdcae0a5d4ec4e9a8e2874c0fb",
+      "Size": "936330",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/main/j/jpeg-xl/libjxl0.11_0.11.1-4_arm64.deb"
+    },
+    {
+      "Package": "librav1e0.7",
+      "Version": "0.7.1-9",
+      "Architecture": "arm64",
+      "SHA256": "3b48565bd565920d52f0d368b7ec647e0b6df557a7649fe3e9960af0a3b2d089",
+      "Size": "763044",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/r/rust-rav1e/librav1e0.7_0.7.1-9_arm64.deb"
+    },
+    {
+      "Package": "libsnappy1v5",
+      "Version": "1.2.1-1",
+      "Architecture": "arm64",
+      "SHA256": "790943e6834ff84399e033419daee3a63c6548407eebdc11592a3886fc94e935",
+      "Size": "30352",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/main/s/snappy/libsnappy1v5_1.2.1-1_arm64.deb"
+    },
+    {
+      "Package": "libsvtav1enc2",
+      "Version": "2.3.0+dfsg-1",
+      "Architecture": "arm64",
+      "SHA256": "48bda9febcaff9be9992aaf18578deea1bcf3a519e4a7d39dd09227fc01bead7",
+      "Size": "1832494",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/s/svt-av1/libsvtav1enc2_2.3.0+dfsg-1_arm64.deb"
+    },
+    {
+      "Package": "libswresample5",
+      "Version": "7:7.1.1-1ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "a837cc0b1140a72a0cd5a1ac3c0d766dada0d49a9e7b481100461f1f9614c974",
+      "Size": "58192",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/f/ffmpeg/libswresample5_7.1.1-1ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libtheoradec1",
+      "Version": "1.2.0~alpha1+dfsg-6",
+      "Architecture": "arm64",
+      "SHA256": "f7f8ccd85909428a19f6f0880cfb80e97fffb1a873cb9818d0d6893594405b81",
+      "Size": "57148",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/main/libt/libtheora/libtheoradec1_1.2.0~alpha1+dfsg-6_arm64.deb"
+    },
+    {
+      "Package": "libtheoraenc1",
+      "Version": "1.2.0~alpha1+dfsg-6",
+      "Architecture": "arm64",
+      "SHA256": "bc3f3401e3d406d13e4727977fd7f98cd79d08fe005002da6cb6e46f1af923d9",
+      "Size": "107054",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/main/libt/libtheora/libtheoraenc1_1.2.0~alpha1+dfsg-6_arm64.deb"
+    },
+    {
+      "Package": "libwebp7",
+      "Version": "1.5.0-0.1",
+      "Architecture": "arm64",
+      "SHA256": "3817e1ae37cdb97d86e774fd40a0da4999b3f6a14738d1fd0ecc748984ad5261",
+      "Size": "193982",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/main/libw/libwebp/libwebp7_1.5.0-0.1_arm64.deb"
+    },
+    {
+      "Package": "libsharpyuv0",
+      "Version": "1.5.0-0.1",
+      "Architecture": "arm64",
+      "SHA256": "4a7a375d2fcf57c02b8e15e57e5b47356ab09ea66af1acb3561e02f11c2fd6f2",
+      "Size": "16864",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/main/libw/libwebp/libsharpyuv0_1.5.0-0.1_arm64.deb"
+    },
+    {
+      "Package": "libwebpmux3",
+      "Version": "1.5.0-0.1",
+      "Architecture": "arm64",
+      "SHA256": "864ddcf73d280c5ff6c5a0455b35e5c524f712cbe901dcfcb9216f840d53d258",
+      "Size": "25450",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/main/libw/libwebp/libwebpmux3_1.5.0-0.1_arm64.deb"
+    },
+    {
+      "Package": "libx265-215",
+      "Version": "4.1-2",
+      "Architecture": "arm64",
+      "SHA256": "101e5e5770efb010eca101a2c6f04dcfc6390c08a601039fc559c24a9fdd8c1d",
+      "Size": "2296556",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/x/x265/libx265-215_4.1-2_arm64.deb"
+    },
+    {
+      "Package": "libavformat61",
+      "Version": "7:7.1.1-1ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "c161c254244c7fcd41dde334458907c4f59674168f5693ee91ad8ac2c604780c",
+      "Size": "1242030",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/f/ffmpeg/libavformat61_7.1.1-1ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libbluray2",
+      "Version": "1:1.3.4-1build1",
+      "Architecture": "arm64",
+      "SHA256": "e090bf75675572f8f10e0ac6b7101a1ce5d606a62fdc5c4ea96502073337f0b5",
+      "Size": "148774",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/libb/libbluray/libbluray2_1.3.4-1build1_arm64.deb"
+    },
+    {
+      "Package": "libudfread0",
+      "Version": "1.1.2-1build1",
+      "Architecture": "arm64",
+      "SHA256": "c3833623e029241e1aa93eace31ec149d1962284794b8f0bbf2da94dee6f962d",
+      "Size": "17004",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/libu/libudfread/libudfread0_1.1.2-1build1_arm64.deb"
+    },
+    {
+      "Package": "librabbitmq4",
+      "Version": "0.15.0-1",
+      "Architecture": "arm64",
+      "SHA256": "049a3b1350e4c86a9e3c68e4d26988a8880f424d7e57b666d22f581589d64876",
+      "Size": "37762",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/main/libr/librabbitmq/librabbitmq4_0.15.0-1_arm64.deb"
+    },
+    {
+      "Package": "librist4",
+      "Version": "0.2.11+dfsg-1",
+      "Architecture": "arm64",
+      "SHA256": "3a803f4f964f56e6f8e843783d2d3c1c8e9110c244e519a3262839722f26b225",
+      "Size": "77596",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/libr/librist/librist4_0.2.11+dfsg-1_arm64.deb"
+    },
+    {
+      "Package": "libcjson1",
+      "Version": "1.7.18-3",
+      "Architecture": "arm64",
+      "SHA256": "28765cfe2c462289a24af478858dcbc711afbdc21eaf73ce94ec249bbc96b346",
+      "Size": "22140",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/c/cjson/libcjson1_1.7.18-3_arm64.deb"
+    },
+    {
+      "Package": "libmbedcrypto16",
+      "Version": "3.6.2-3ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "bce81ab9a6d7c374205c750ffef43b68d842873342ef5a9d928d081764c1c414",
+      "Size": "258074",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/m/mbedtls/libmbedcrypto16_3.6.2-3ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libsrt1.5-gnutls",
+      "Version": "1.5.4-1",
+      "Architecture": "arm64",
+      "SHA256": "d1107a96e11611c2e431b944628193028316321a40aa17b0bf55d7813c905454",
+      "Size": "318616",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/s/srt/libsrt1.5-gnutls_1.5.4-1_arm64.deb"
+    },
+    {
+      "Package": "libzmq5",
+      "Version": "4.3.5-1build2",
+      "Architecture": "arm64",
+      "SHA256": "c2e63e26929404b1627f55323b8902a098ee9e6d3054f317a6490ed3adf17f4b",
+      "Size": "246946",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/z/zeromq3/libzmq5_4.3.5-1build2_arm64.deb"
+    },
+    {
+      "Package": "libnorm1t64",
+      "Version": "1.5.9+dfsg-3.1build1",
+      "Architecture": "arm64",
+      "SHA256": "b31886b4f3f142183083d0904ea0bbf2cf4949e258cec2db6d9c6c822303dd23",
+      "Size": "149826",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/n/norm/libnorm1t64_1.5.9+dfsg-3.1build1_arm64.deb"
+    },
+    {
+      "Package": "libpgm-5.3-0t64",
+      "Version": "5.3.128~dfsg-2.1build1",
+      "Architecture": "arm64",
+      "SHA256": "7ee8d73f8a553bd2c38724fb9b832abc9c7df42af5d81598f57407bcebc0e721",
+      "Size": "161792",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/libp/libpgm/libpgm-5.3-0t64_5.3.128~dfsg-2.1build1_arm64.deb"
+    },
+    {
+      "Package": "libsodium23",
+      "Version": "1.0.18-1build3",
+      "Architecture": "arm64",
+      "SHA256": "6d0bd3c97a35353cc5c7b3849bb78a4685ee6cc4c81070212f5a777ffcee9b40",
+      "Size": "119022",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/main/libs/libsodium/libsodium23_1.0.18-1build3_arm64.deb"
+    },
+    {
+      "Package": "libswscale8",
+      "Version": "7:7.1.1-1ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "517ed581fd3bd4e71cf9f0472c4bf76c23d792e5305935c260e881d72e60d86e",
+      "Size": "190542",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/f/ffmpeg/libswscale8_7.1.1-1ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "qml6-module-org-kde-kirigamiaddons-settings",
+      "Version": "1.7.0-1build2",
+      "Architecture": "arm64",
+      "SHA256": "3ce9058d91f11191ba34f2cd779d15880e7a615796a79d2d45e8f24d41dfd0e8",
+      "Size": "72494",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kirigami-addons/qml6-module-org-kde-kirigamiaddons-settings_1.7.0-1build2_arm64.deb"
+    },
+    {
+      "Package": "qml6-module-org-kde-kirigamiaddons-statefulapp",
+      "Version": "1.7.0-1build2",
+      "Architecture": "arm64",
+      "SHA256": "0137b3f23226fb2f1797ad3bf6519557ca83d29eb200c630e94926c96f95c70e",
+      "Size": "67132",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kirigami-addons/qml6-module-org-kde-kirigamiaddons-statefulapp_1.7.0-1build2_arm64.deb"
+    },
+    {
+      "Package": "qml6-module-org-kde-config",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "3d78410ca3fea1e1f47780ab5ba1e0b1de249338ebe2d0df102c05eb5727c580",
+      "Size": "12456",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kconfig/qml6-module-org-kde-config_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6configqml6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "f3ce086c898cdcb2a85455932cf22abab8cfab51948d979da45f0a34933ecd61",
+      "Size": "21700",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kconfig/libkf6configqml6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6globalaccel6",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "a60abc4b487a509861af9a09579dc34f6c8db01fe46bcb8955f3513591ed97e1",
+      "Size": "74512",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kglobalaccel/libkf6globalaccel6_6.12.0-0ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libkf6globalaccel-data",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "all",
+      "SHA256": "57792beeeef6c59437f3cdc320cecd04b4fe9b066b6b3a8cc59fb72415e80b77",
+      "Size": "19928",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kglobalaccel/libkf6globalaccel-data_6.12.0-0ubuntu2_all.deb"
+    },
+    {
+      "Package": "libkirigamiaddonsstatefulapp6",
+      "Version": "1.7.0-1build2",
+      "Architecture": "arm64",
+      "SHA256": "fc781d76db7eef5f5586ebe649fb4aca127796ccd0dea1d6c3d6cd592f2f92c1",
+      "Size": "73240",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kirigami-addons/libkirigamiaddonsstatefulapp6_1.7.0-1build2_arm64.deb"
+    },
+    {
+      "Package": "qml6-module-org-kde-purpose",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "837b542672ea0c596a5d513853598768a52f97c77940ff74d9d1fd60b1a537e6",
+      "Size": "122464",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-purpose/qml6-module-org-kde-purpose_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6purpose-bin",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "ff23e810dd4514c79f1112e0d2299b3ede84792fe4a16f8c2376f8f14ca03eef",
+      "Size": "164882",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-purpose/libkf6purpose-bin_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "qml6-module-org-kde-bluezqt",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "01d2625433cc2ba6173a6e38bc5878bb6e5fe2a6cb6fda69d669d749276afd3f",
+      "Size": "56774",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-bluez-qt/qml6-module-org-kde-bluezqt_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6bluezqt6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "b3e0a21b68de4ba5f41e13a96ee6da8ca49a9ff44ab09d38eda45512258e0b6d",
+      "Size": "271906",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-bluez-qt/libkf6bluezqt6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6bluezqt-data",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "all",
+      "SHA256": "2ab85e5881fdf1720a887a60d22bb3327b4a9af5f070e8405905282cab635b07",
+      "Size": "6704",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-bluez-qt/libkf6bluezqt-data_6.12.0-0ubuntu1_all.deb"
+    },
+    {
+      "Package": "qml6-module-org-kde-kcmutils",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "b99a09f160ee59520737433201f68bcf72a528e648135f17eaf2ca17e0707287",
+      "Size": "101142",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kcmutils/qml6-module-org-kde-kcmutils_6.12.0-0ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libkf6itemviews6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "22fd702c911958420066cb9376b0e9d9b33fbba90282797725af1cbebb321062",
+      "Size": "108576",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kitemviews/libkf6itemviews6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6itemviews-data",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "all",
+      "SHA256": "004dad2cb7e442cec3e2b6b2e427604d1113f923e919916f558e924a0443b3b1",
+      "Size": "16274",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kitemviews/libkf6itemviews-data_6.12.0-0ubuntu1_all.deb"
+    },
+    {
+      "Package": "libkf6kcmutilscore6",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "305fd23b321c984ceeb3d8f294ce880e59cd4546dd3bb0c727fc2b6f8b7b4a18",
+      "Size": "45204",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kcmutils/libkf6kcmutilscore6_6.12.0-0ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libkf6kcmutils-data",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "all",
+      "SHA256": "02f87949940fbf28a08141de8202bf8fe12c1808bfff83e3555e77fd7746a3d6",
+      "Size": "76490",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kcmutils/libkf6kcmutils-data_6.12.0-0ubuntu2_all.deb"
+    },
+    {
+      "Package": "libkf6kcmutilsquick6",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "a43dcf7173e83e33ae5bff07aa216d80297b90d48d9352605bb52ccbb9f4fcce",
+      "Size": "33434",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kcmutils/libkf6kcmutilsquick6_6.12.0-0ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libkf6i18nqml6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "2379a1efac8e2d789167202440dd39fc5d34b44f869b0d4945f86739b274498a",
+      "Size": "36676",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-ki18n/libkf6i18nqml6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6kiogui6",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "9798e21f3a5e1d6dab2f196056cbe0544e90de4c7c3624d482033c135f39b554",
+      "Size": "164848",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kio/libkf6kiogui6_6.12.0-0ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libkf6kiocore6",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "ec253ece295a43a2567728fba28b7015e3ce00121df804b0c7f69f5b976bc950",
+      "Size": "532182",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kio/libkf6kiocore6_6.12.0-0ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libkf6authcore6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "e34a17d8fdb7ab7c2e00c3c54b405c5d50d141aa34761b1b06f73ebb8edb1a93",
+      "Size": "72986",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kauth/libkf6authcore6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6auth-data",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "all",
+      "SHA256": "433e80fce30c61c289c29b4ecc84ec04fcac63f2a80e085888d73ae048298907",
+      "Size": "29838",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kauth/libkf6auth-data_6.12.0-0ubuntu1_all.deb"
+    },
+    {
+      "Package": "libkf6windowsystem6",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "ad710d69af681666f815ca4a6a4f6e700c4bc1d9bd1418f9f7debc476a2e2ae3",
+      "Size": "188040",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kwindowsystem/libkf6windowsystem6_6.12.0-0ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libkf6windowsystem-data",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "all",
+      "SHA256": "d335e4b10d40e42e2f4b832bde23e50f71a978cf5c2fd50908a964eda5085a41",
+      "Size": "14592",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kwindowsystem/libkf6windowsystem-data_6.12.0-0ubuntu2_all.deb"
+    },
+    {
+      "Package": "libxcb-keysyms1",
+      "Version": "0.4.1-1",
+      "Architecture": "arm64",
+      "SHA256": "19c60fa8ccb029f162a2815cf41ad265472ef92bb5ce2c01482cf0e1a4611d27",
+      "Size": "8802",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/main/x/xcb-util-keysyms/libxcb-keysyms1_0.4.1-1_arm64.deb"
+    },
+    {
+      "Package": "libpolkit-qt6-1-1",
+      "Version": "0.200.0-4",
+      "Architecture": "arm64",
+      "SHA256": "ae43c296da23fc0a9a1a382e761fbf68c40399e5bdd4bac36ac5746adb65fab4",
+      "Size": "61952",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/p/polkit-qt-1/libpolkit-qt6-1-1_0.200.0-4_arm64.deb"
+    },
+    {
+      "Package": "libkf6crash6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "8b5c773053c786731ea19768adfe56ba02b53169265a81e28a9e644eee4bc6fb",
+      "Size": "26122",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kcrash/libkf6crash6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6service-bin",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "6733be39ec3a0ff206264d3c0f2fa831039926806341c0c73be8d24017edd2eb",
+      "Size": "25810",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kservice/libkf6service-bin_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6service6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "44969bbbb9cc52b0f78d473b5cd09f7f93d7fd4d7a72650266da8264b2d78d26",
+      "Size": "167290",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kservice/libkf6service6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6service-data",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "all",
+      "SHA256": "04232245b9ffcc69d22a6b70353b6867eed21275af45aeb6d144cb20e9c24d0a",
+      "Size": "41146",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kservice/libkf6service-data_6.12.0-0ubuntu1_all.deb"
+    },
+    {
+      "Package": "libkf6solid6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "3c0b0fb9474ecc9582ec82778963e4f95d17b890ef454acf718ecd23bb014692",
+      "Size": "287336",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-solid/libkf6solid6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6solid-data",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "all",
+      "SHA256": "66e8c42814244ccc658b9f24a3b9ad375854c9893fecdf46fb5ff1e4d2349f75",
+      "Size": "124544",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-solid/libkf6solid-data_6.12.0-0ubuntu1_all.deb"
+    },
+    {
+      "Package": "libimobiledevice-1.0-6",
+      "Version": "1.3.0+git20240701-4build2",
+      "Architecture": "arm64",
+      "SHA256": "ebe9dc60a285894fe14626eff91f321c231839633814e25056fa7acee1e4021d",
+      "Size": "135362",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/main/libi/libimobiledevice/libimobiledevice-1.0-6_1.3.0+git20240701-4build2_arm64.deb"
+    },
+    {
+      "Package": "libimobiledevice-glue-1.0-0",
+      "Version": "1.3.1-1",
+      "Architecture": "arm64",
+      "SHA256": "9fff2206a10b323c8b9c9f970f11eee658c4684c46866bb0362ef96130580fd0",
+      "Size": "33116",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/main/libi/libimobiledevice-glue/libimobiledevice-glue-1.0-0_1.3.1-1_arm64.deb"
+    },
+    {
+      "Package": "libusbmuxd-2.0-7",
+      "Version": "2.1.0-1build1",
+      "Architecture": "arm64",
+      "SHA256": "c7cdd941761ba2e143fd203c9dd364b5386b6086e82cacd04830bf353ddcec4f",
+      "Size": "17728",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/main/libu/libusbmuxd/libusbmuxd-2.0-7_2.1.0-1build1_arm64.deb"
+    },
+    {
+      "Package": "qml6-module-org-kde-prison",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "4f9531ce1c5e3332ae4c45668460216a0ac79a378ee1b4d6b9350e399b7a66b4",
+      "Size": "27316",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-prison/qml6-module-org-kde-prison_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6prison6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "6a40530b2fc2c5bbfc0ddd6d4ca92a913e0299799aea5fed8a5e38d9380b3d19",
+      "Size": "42698",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-prison/libkf6prison6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libdmtx0t64",
+      "Version": "0.7.7-1.2build1",
+      "Architecture": "arm64",
+      "SHA256": "20df52a33add205449364b6f60df1516489f6d70aaffaad097864d36094228c2",
+      "Size": "54700",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/libd/libdmtx/libdmtx0t64_0.7.7-1.2build1_arm64.deb"
+    },
+    {
+      "Package": "libkf6prisonscanner6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "4278464343557ec068f9a334641d42d1b2f515bf926a76e845db2b640e61992f",
+      "Size": "25066",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-prison/libkf6prisonscanner6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "kio6",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "15d26a66d2f37134ce8cc9813187166131becfa0b1b784ef901089f3358ce275",
+      "Size": "2309042",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kio/kio6_6.12.0-0ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "kded6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "e11c36c12b2bf362c592dc0fab07c9cb2d19084c3094206220653343497e97af",
+      "Size": "60614",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kded/kded6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6dbusaddons6",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "8153723ec45ae7665f380c98ea559818548c85d2957c70ca6e360d0ceb1a9d07",
+      "Size": "50332",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kdbusaddons/libkf6dbusaddons6_6.12.0-0ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libkf6dbusaddons-data",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "all",
+      "SHA256": "fd740827c26ae4152557a2775ea31bb496f669a56aea611b598080ccb9c38318",
+      "Size": "23030",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kdbusaddons/libkf6dbusaddons-data_6.12.0-0ubuntu2_all.deb"
+    },
+    {
+      "Package": "kwallet6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "776aa8ffa0bf5134217a14f431e944663003388b5041f13d24301ebffbd9015d",
+      "Size": "203520",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kwallet/kwallet6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6wallet-data",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "all",
+      "SHA256": "19cff73c024976ac19c74c0ffb5d3ac5bef67f49794ec7a26bf72f0d77797f96",
+      "Size": "228410",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kwallet/libkf6wallet-data_6.12.0-0ubuntu1_all.deb"
+    },
+    {
+      "Package": "libkf6walletbackend6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "6ed4b6b01628db3d7df12e3b5bfd5ae3e968cea49f28cdbfe3e4f84fb296967c",
+      "Size": "59640",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kwallet/libkf6walletbackend6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libgcrypt20",
+      "Version": "1.11.0-6ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "402751c89f6a465c569a79af9be5a7e7e82250eb44622f1327ca3fdd8eabfe75",
+      "Size": "551082",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/main/libg/libgcrypt20/libgcrypt20_1.11.0-6ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libgpg-error0",
+      "Version": "1.51-3",
+      "Architecture": "arm64",
+      "SHA256": "b71908852adadfecc9fed7ff786e084ab7e732dc663504c723c2b8c6dcc4c73b",
+      "Size": "75998",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/main/libg/libgpg-error/libgpg-error0_1.51-3_arm64.deb"
+    },
+    {
+      "Package": "libgpgmepp6t64",
+      "Version": "1.24.2-1ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "e146650c032e92ef49179c89be354460a5639d5f9788725d1e96746315b96af6",
+      "Size": "119052",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/main/g/gpgme1.0/libgpgmepp6t64_1.24.2-1ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libgpgme11t64",
+      "Version": "1.24.2-1ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "ed6767eabb5f10d394679ded30fe6a7649bc3df4fd6cd0c6e0cf5d24dba0f156",
+      "Size": "142244",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/main/g/gpgme1.0/libgpgme11t64_1.24.2-1ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libassuan9",
+      "Version": "3.0.2-2",
+      "Architecture": "arm64",
+      "SHA256": "bbf0d416e8bd677385a57247f9fbf5908600df9bd6bcdad2774fe6f503faf6e5",
+      "Size": "40840",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/main/liba/libassuan/libassuan9_3.0.2-2_arm64.deb"
+    },
+    {
+      "Package": "libkf6notifications6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "0501776b63d7142a3868fe3c220436c598005fd697b7451b19f15cdf77202821",
+      "Size": "106782",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-knotifications/libkf6notifications6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6notifications-data",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "all",
+      "SHA256": "3547bfc24ce1c5bb1f3d75d165d54c9c1c576affc9bcfe3d66bd358c721d40c2",
+      "Size": "21128",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-knotifications/libkf6notifications-data_6.12.0-0ubuntu1_all.deb"
+    },
+    {
+      "Package": "libcanberra0",
+      "Version": "0.30-17ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "c7bd4debb2fcc8b7f1388d552218477ad7d078c495e98fd970fb9a0a7611eb4b",
+      "Size": "39646",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/main/libc/libcanberra/libcanberra0_0.30-17ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libltdl7",
+      "Version": "2.5.4-4",
+      "Architecture": "arm64",
+      "SHA256": "595c36342eb54deff4930d49b76afe7f51a6447e12e404d0c76c0f8a95a3618a",
+      "Size": "42976",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/main/libt/libtool/libltdl7_2.5.4-4_arm64.deb"
+    },
+    {
+      "Package": "libkf6widgetsaddons6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "4bb37511d85359432161d80d64c9c1a229d88f394ec274687e0d060082d564ea",
+      "Size": "1374328",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kwidgetsaddons/libkf6widgetsaddons6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6widgetsaddons-data",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "all",
+      "SHA256": "59ab6c575d608a6261db2b6422b058e112105b5d1378bab013ca6f05afa780ea",
+      "Size": "341304",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kwidgetsaddons/libkf6widgetsaddons-data_6.12.0-0ubuntu1_all.deb"
+    },
+    {
+      "Package": "libkf6wallet6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "e7aca8388c3f6f23e0e166d82bf6efe34b7b2a1f8f7dacbef7fb24556cfedc92",
+      "Size": "54632",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kwallet/libkf6wallet6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libqca-qt6-2",
+      "Version": "2.3.10-1",
+      "Architecture": "arm64",
+      "SHA256": "dd0d22f776168380b5cda4a35d32fa77727b07f1a73851b0feae1221cda6f023",
+      "Size": "374732",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/q/qca2/libqca-qt6-2_2.3.10-1_arm64.deb"
+    },
+    {
+      "Package": "libkf6doctools6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "6a96d76b5cd299b43f60041e8b0f720f0a443d60efe90d4fa6e139ea4097b862",
+      "Size": "18308",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kdoctools/libkf6doctools6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkaccounts6-2",
+      "Version": "4:24.12.3-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "dbba4ea91b51e42b6068a49bfa9c8597eb05ea45cf61ce30741540d67d9a0531",
+      "Size": "66206",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kaccounts-integration/libkaccounts6-2_24.12.3-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6kiowidgets6",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "82836652ac33ceff84ccdbf1f041540b84bcc4920ff8dc4189f201e3701e3592",
+      "Size": "391018",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kio/libkf6kiowidgets6_6.12.0-0ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libkf6completion6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "7b8dd90a0db88a6579f66e228923190115ddb022acc513f601f314a23a6ff438",
+      "Size": "98470",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kcompletion/libkf6completion6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6completion-data",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "all",
+      "SHA256": "a4bae4535fc20ccc93251a006d8cb5e3a3ed6e6dd97282db8e4b7b45e43257d6",
+      "Size": "19726",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kcompletion/libkf6completion-data_6.12.0-0ubuntu1_all.deb"
+    },
+    {
+      "Package": "libkf6codecs6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "5a60dcb0c63be4efe9b30df434b936575a12e0c6d523a0791a547e35af7853c8",
+      "Size": "98242",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kcodecs/libkf6codecs6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6codecs-data",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "all",
+      "SHA256": "478983deee0d0ac6af8be7c02565f7e25713693f73714a1c6da27048be52cea8",
+      "Size": "60784",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kcodecs/libkf6codecs-data_6.12.0-0ubuntu1_all.deb"
+    },
+    {
+      "Package": "libkf6iconwidgets6",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "65bcf91f49719cbd7743f52043eed17b098a62c3f24a4cb0f302e8af042add35",
+      "Size": "33828",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kiconthemes/libkf6iconwidgets6_6.12.0-0ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libkf6jobwidgets6",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "arm64",
+      "SHA256": "44d7dc4110d9758b7fd68ae55fe64f279bf47a15f45c07776e1270146a27c2a7",
+      "Size": "83810",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kjobwidgets/libkf6jobwidgets6_6.12.0-0ubuntu2_arm64.deb"
+    },
+    {
+      "Package": "libkf6jobwidgets-data",
+      "Version": "6.12.0-0ubuntu2",
+      "Architecture": "all",
+      "SHA256": "87aeac027d1c8a546fc001162f8bce024681fb51d6bacab9135a8c55f5354965",
+      "Size": "41256",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-kjobwidgets/libkf6jobwidgets-data_6.12.0-0ubuntu2_all.deb"
+    },
+    {
+      "Package": "libkf6purpose6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "e5724cd4e0a14ae04c096a7bff9cad9065db0502956ad44583131dee288218c8",
+      "Size": "51292",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-purpose/libkf6purpose6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libkf6purpose-data",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "all",
+      "SHA256": "deb303d37130ec8daa047db679221557ffa2e3f09fdfccae4ea7fe32c43e464f",
+      "Size": "100198",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-purpose/libkf6purpose-data_6.12.0-0ubuntu1_all.deb"
+    },
+    {
+      "Package": "libkf6purposewidgets6",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "arm64",
+      "SHA256": "5385aab1fc9abafb6a58c1ae8cbfd69e548080a2d114bd6d399ae784df3c8286",
+      "Size": "14806",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-purpose/libkf6purposewidgets6_6.12.0-0ubuntu1_arm64.deb"
+    },
+    {
+      "Package": "libfuturesql6-0",
+      "Version": "0.1.1-2",
+      "Architecture": "arm64",
+      "SHA256": "1961c05d1e084d1c0fd3f465d67244d882f079ac10bae29795da34d45b374f8a",
+      "Size": "19198",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/f/futuresql/libfuturesql6-0_0.1.1-2_arm64.deb"
+    },
+    {
+      "Package": "libqcoro6qml0t64",
+      "Version": "0.11.0-2~build5",
+      "Architecture": "arm64",
+      "SHA256": "c5d9e6e1bc198e2eeda171a8e46c143c5dcf3482f4bfbce23fc96f471379b799",
+      "Size": "18970",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/q/qcoro/libqcoro6qml0t64_0.11.0-2~build5_arm64.deb"
+    },
+    {
+      "Package": "libqcoro6quick0t64",
+      "Version": "0.11.0-2~build5",
+      "Architecture": "arm64",
+      "SHA256": "daa23636b49233b7beaaf04d23570d254c441fe37422dd4d14da9d6ced00585e",
+      "Size": "10782",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/q/qcoro/libqcoro6quick0t64_0.11.0-2~build5_arm64.deb"
+    },
+    {
+      "Package": "breeze-icon-theme",
+      "Version": "4:5.116.0-0ubuntu2",
+      "Architecture": "all",
+      "SHA256": "bf44895d003d4c1cc605fcfefbe0520df0316464dcd6c0d65c32ec99cbe40da8",
+      "Size": "5718",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/b/breeze-icons/breeze-icon-theme_5.116.0-0ubuntu2_all.deb"
+    },
+    {
+      "Package": "kf6-breeze-icon-theme",
+      "Version": "6.12.0-0ubuntu1",
+      "Architecture": "all",
+      "SHA256": "e5c7de340350fb7420ea0d5ae2e77e6b50f50a0f7eeb8b8677e72807fa901313",
+      "Size": "3969894",
+      "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/universe/k/kf6-breeze-icons/kf6-breeze-icon-theme_6.12.0-0ubuntu1_all.deb"
+    }
+  ],
+  "isolated_browser_virtual_abi_mismatch": [
+    "libkirigamiplatform6:  qt6-base-private-abi (= 6.8.3)",
+    "libkirigamidelegates6:  qt6-declarative-private-abi (= 6.8.3)",
+    "libkf6colorscheme6:  qt6-base-private-abi (= 6.8.3)",
+    "libkf6iconthemes6:  qt6-base-private-abi (= 6.8.3)",
+    "qml6-module-org-kde-desktop:  qt6-base-private-abi (= 6.8.3)",
+    "libqt6labsplatform6:  qt6-base-private-abi (= 6.8.3)",
+    "libqt6labsplatform6:  qt6-declarative-private-abi (= 6.8.3)",
+    "libqt6multimedia6:  qt6-base-private-abi (= 6.8.3)",
+    "qml6-module-qtmultimedia:  qt6-declarative-private-abi (= 6.8.3)",
+    "libkf6globalaccel6:  qt6-base-private-abi (= 6.8.3)",
+    "qml6-module-org-kde-kirigamiaddons-settings:  qt6-declarative-private-abi (= 6.8.3)",
+    "libkf6windowsystem6:  qt6-base-private-abi (= 6.8.3)",
+    "qml6-module-org-kde-kcmutils:  qt6-declarative-private-abi (= 6.8.3)",
+    "libkf6dbusaddons6:  qt6-base-private-abi (= 6.8.3)",
+    "kio6:  qt6-base-private-abi (= 6.8.3)",
+    "libkf6jobwidgets6:  qt6-base-private-abi (= 6.8.3)",
+    "libkf6kiowidgets6:  qt6-base-private-abi (= 6.8.3)",
+    "libqcoro6qml0t64:  qt6-declarative-private-abi (= 6.8.3)"
+  ],
+  "private_version_overlays": [
+    "libgcrypt20",
+    "libgpg-error0",
+    "libgpgme11t64",
+    "libgpgmepp6t64",
+    "libltdl7",
+    "libsharpyuv0",
+    "libsnappy1v5",
+    "libsrt1.5-gnutls",
+    "libwebp7",
+    "libwebpmux3",
+    "libxcb-keysyms1"
+  ],
+  "browser_version": "24.12.3-0ubuntu1",
+  "prefix": "/opt/light-angelfish-qt6",
+  "qt_core_version": "6.10.2 UBports",
+  "qt_webengine_version": "6.11.2 UBports",
+  "global_dpkg_install": false
+}

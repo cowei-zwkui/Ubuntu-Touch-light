@@ -1,0 +1,11 @@
+interface: 'wl_drm',                                     version:  2, name:  1
+interface: 'qt_windowmanager',                           version:  1, name:  2
+interface: 'wl_compositor',                              version:  4, name:  3
+interface: 'wl_subcompositor',                           version:  1, name:  4
+interface: 'wl_seat',                                    version:  6, name:  5
+interface: 'wl_output',                                  version:  3, name:  6
+interface: 'wl_data_device_manager',                     version:  3, name:  7
+interface: 'wl_shell',                                   version:  1, name:  8
+interface: 'zxdg_shell_v6',                              version:  1, name:  9
+interface: 'xdg_wm_base',                                version:  1, name: 10
+interface: 'wl_shm',                                     version:  1, name: 11

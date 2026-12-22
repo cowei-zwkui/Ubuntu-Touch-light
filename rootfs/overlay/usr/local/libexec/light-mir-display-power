@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Query or change Mir output power, with an auto-reverting preview mode."""
+import argparse
+import ctypes as C
+import json
+import threading
+import time
+
+p = argparse.ArgumentParser(description=__doc__)
+p.add_argument('action', choices=['query', 'preview-off', 'off', 'on'])
+p.add_argument('--socket', default='/run/user/32011/mir_socket')
+a = p.parse_args()
+m = C.CDLL('libmir1client.so.9')
+P = C.c_void_p
+def api(name, result, args):
+    fn = getattr(m, name)
+    fn.restype, fn.argtypes = result, args
+    return fn
+connect = api('mir_connect_sync', P, [C.c_char_p, C.c_char_p])
+valid = api('mir_connection_is_valid', C.c_bool, [P])
+error = api('mir_connection_get_error_message', C.c_char_p, [P])
+release = api('mir_connection_release', None, [P])
+getconfig = api('mir_connection_create_display_configuration', P, [P])
+freeconfig = api('mir_display_config_release', None, [P])
+count = api('mir_display_config_get_num_outputs', C.c_int, [P])
+getout = api('mir_display_config_get_mutable_output', P, [P, C.c_size_t])
+power = api('mir_output_get_power_mode', C.c_int, [P])
+setpower = api('mir_output_set_power_mode', None, [P, C.c_int])
+preview = api('mir_connection_preview_base_display_configuration', None, [P, P, C.c_int])
+confirm = api('mir_connection_confirm_base_display_configuration', None, [P, P])
+cancel = api('mir_connection_cancel_base_display_configuration_preview', None, [P])
+changed = threading.Event()
+callback_type = C.CFUNCTYPE(None, P, P)
+callback = callback_type(lambda *_: changed.set())
+notify = api('mir_connection_set_display_config_change_callback', None, [P, callback_type, P])
+c = connect(a.socket.encode(), b'light-display-power')
+if not c or not valid(c):
+    raise SystemExit((error(c) or b'Mir connection failed').decode())
+def snapshot():
+    config = getconfig(c)
+    if not config:
+        raise RuntimeError('Mir returned no display configuration')
+    try:
+        return [power(getout(config, i)) for i in range(count(config))]
+    finally:
+        freeconfig(config)
+try:
+    original_modes = snapshot()
+    print(json.dumps({'power_modes':original_modes}), flush=True)
+    if a.action != 'query':
+        notify(c, callback, None)
+        config = getconfig(c)
+        desired = 0 if a.action == 'on' else 3
+        try:
+            for i in range(count(config)):
+                setpower(getout(config, i), desired)
+            changed.clear()
+            preview(c, config, 10)
+            changed.wait(3)
+            print(json.dumps({'preview_modes':snapshot(),'error':(error(c) or b'').decode()}), flush=True)
+            if a.action == 'preview-off':
+                time.sleep(3)
+                cancel(c)
+                time.sleep(1)
+                print(json.dumps({'restored_modes':snapshot()}), flush=True)
+            else:
+                confirm(c, config)
+                deadline = time.monotonic() + 5
+                while time.monotonic() < deadline:
+                    if snapshot() == [desired]*count(config):
+                        break
+                    time.sleep(.1)
+                else:
+                    raise RuntimeError('Output power change was not confirmed')
+                print(json.dumps({'confirmed_modes':snapshot()}), flush=True)
+        finally:
+            freeconfig(config)
+finally:
+    release(c)

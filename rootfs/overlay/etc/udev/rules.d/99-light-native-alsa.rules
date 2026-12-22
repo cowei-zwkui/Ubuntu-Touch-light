@@ -1,0 +1,2 @@
+# Undo Android's PULSE_IGNORE only for this native ALSA card.
+SUBSYSTEM=="sound", KERNEL=="card0", ATTR{id}=="mt6833mt6359", ENV{PULSE_IGNORE}=""

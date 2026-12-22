@@ -1,0 +1,26 @@
+[
+  {
+    "Package": "libqt5waylandclient5",
+    "Version": "5.15.13-1",
+    "Filename": "pool/universe/q/qtwayland-opensource-src/libqt5waylandclient5_5.15.13-1_arm64.deb",
+    "Size": "412980",
+    "SHA256": "6cb03c1656bd0a9836d92349cbe413ee7b338389c1ff0c175ab3b53aa58a5c48",
+    "Depends": "libc6 (>= 2.17), libfontconfig1 (>= 2.12.6), libfreetype6 (>= 2.6), libglib2.0-0t64 (>= 2.12.0), libqt5core5t64 (>= 5.15.13+dfsg~), libqt5dbus5t64 (>= 5.15.13+dfsg~), libqt5gui5t64 (>= 5.15.13+dfsg~) | libqt5gui5-gles (>= 5.15.13+dfsg~), libstdc++6 (>= 11), libwayland-client0 (>= 1.20.0), libwayland-cursor0 (>= 1.8.1), libxkbcommon0 (>= 0.5.0), qtbase-abi-5-15-13"
+  },
+  {
+    "Package": "libqt5waylandcompositor5",
+    "Version": "5.15.13-1",
+    "Filename": "pool/universe/q/qtwayland-opensource-src/libqt5waylandcompositor5_5.15.13-1_arm64.deb",
+    "Size": "400768",
+    "SHA256": "115a2fedc4e75bbae718538745b538102e901f0be35c09490620fc0171499366",
+    "Depends": "libc6 (>= 2.17), libgl1, libqt5core5t64 (>= 5.15.13+dfsg~), libqt5gui5t64 (>= 5.15.13+dfsg~) | libqt5gui5-gles (>= 5.15.13+dfsg~), libqt5qml5 (>= 5.15.13+dfsg~), libqt5quick5 (>= 5.15.13+dfsg~) | libqt5quick5-gles (>= 5.15.13+dfsg~), libstdc++6 (>= 5), libwayland-server0 (>= 1.9.91), libxkbcommon0 (>= 0.5.0), qtbase-abi-5-15-13, qtdeclarative-abi-5-15-13"
+  },
+  {
+    "Package": "qtwayland5",
+    "Version": "5.15.13-1",
+    "Filename": "pool/universe/q/qtwayland-opensource-src/qtwayland5_5.15.13-1_arm64.deb",
+    "Size": "221922",
+    "SHA256": "061e722d037398123ec8550f17facaec7ab927a427f2f588bc3278d6862cce69",
+    "Depends": "libc6 (>= 2.34), libegl1, libgl1, libqt5core5t64 (>= 5.15.13+dfsg~), libqt5gui5t64 (>= 5.15.13+dfsg~) | libqt5gui5-gles (>= 5.15.13+dfsg~), libqt5waylandclient5 (>= 5.14.1), libqt5waylandcompositor5 (>= 5.14.1), libstdc++6 (>= 5), libwayland-client0 (>= 1.20.0), libwayland-egl1 (>= 1.15.0), libwayland-server0 (>= 1.8.0), libx11-6, libxcomposite1 (>= 1:0.4.5), qtbase-abi-5-15-13, qtwayland-client-abi-5-15-13, qtwayland-compositor-abi-5-15-13"
+  }
+]

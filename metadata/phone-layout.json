@@ -1,0 +1,27 @@
+[
+  {
+    "path": "usr/share/lomiri/Panel/Indicators/IndicatorItem.qml",
+    "before_sha256": "f00b320d984ffdb8baec20f6edd15d0b19c837c4e1f1fe26422b91480b59d82d",
+    "after_sha256": "560abb81bf65c730773b2dbae00c5f455ddbc6615d619a50b2f00e63094eb142"
+  },
+  {
+    "path": "usr/share/lomiri/Panel/WithCutouts/LomiriPanel/PanelMenu.qml",
+    "before_sha256": "6fedbec6a1751cf33cb17437b87d7cd28107ac597d5d80df462e912a73f20f0d",
+    "after_sha256": "e5a994f5381a4f7b5f41c2ff29a9317a5fd8bd79275c7eca3e8c8b73aa9bc2a8"
+  },
+  {
+    "path": "usr/share/lomiri/Panel/WithoutCutouts/LomiriPanel/PanelMenu.qml",
+    "before_sha256": "6a17606cbd115c97b470a3039bb481f313db680ee21b168cb6831cd7ea5dc195",
+    "after_sha256": "6b1aa6a44c939e27390e4a1153b18777d25208c5561fb3532c4d130d9a00ea46"
+  },
+  {
+    "path": "usr/share/lomiri/Shell.qml",
+    "before_sha256": "12509e4732b3403881ad4a0d0a4f725e8b942aa4fc20b057b2bce0c8323ed9cd",
+    "after_sha256": "b22ffb250d9081c09909b864971b0625a46afb50d3445cb997a6a5cc635e0571"
+  },
+  {
+    "path": "usr/share/maliit/plugins/lomiri-keyboard/Keyboard.qml",
+    "before_sha256": "3c9fe846d40bfa53be607afc5bf2d3ee5df037602b3e1a95ea54129a0ee7c1ea",
+    "after_sha256": "e132064b25c0ef33e93fb94d17d78abe87cf6f9ddc2a06ff9f80e198d3f9a7c0"
+  }
+]

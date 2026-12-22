@@ -1,0 +1,13 @@
+# Remember native sink volume/mute before Touch creates the devices.
+.ifexists module-device-restore.so
+load-module module-device-restore
+.endif
+
+# Keep Touch's native protocol, trust store, Bluetooth and stream restore.
+.include /etc/pulse/touch.pa
+
+# Native apps do not all use Touch's multimedia/alert/alarm/phone role names.
+# Without this optional extension the sound indicator uses the real sink volume.
+.nofail
+unload-module module-dbus-protocol
+.fail

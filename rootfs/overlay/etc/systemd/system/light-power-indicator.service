@@ -1,0 +1,18 @@
+[Unit]
+Description=Start native battery percentage indicator after Lomiri
+After=light-lomiri.service user@32011.service
+Requires=user@32011.service
+BindsTo=light-lomiri.service
+PartOf=light-lomiri.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=phablet
+Group=phablet
+Environment=XDG_RUNTIME_DIR=/run/user/32011
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/32011/bus
+ExecStartPre=/usr/bin/gsettings set org.ayatana.indicator.power show-percentage true
+ExecStart=/usr/bin/systemctl --user start ayatana-indicator-power.service
+ExecStop=-/usr/bin/systemctl --user stop ayatana-indicator-power.service
+TimeoutStartSec=15

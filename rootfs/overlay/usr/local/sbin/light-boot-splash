@@ -1,0 +1,9 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Bounded DRM splash. Always release DRM before Lomiri starts.
+set -eu
+cleanup() { /usr/bin/plymouth quit --retain-splash >/dev/null 2>&1 || :; }
+trap cleanup EXIT HUP INT TERM
+/usr/sbin/plymouthd --mode=boot --pid-file=/run/light-plymouth.pid     --tty=/dev/tty7 --graphical-boot --ignore-serial-consoles     --no-boot-log --kernel-command-line='splash quiet'     --debug-file=/run/light-plymouth.log
+/usr/bin/plymouth show-splash
+sleep "${LIGHT_SPLASH_SECONDS:-4}"

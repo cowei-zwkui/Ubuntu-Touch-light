@@ -1,0 +1,13 @@
+[Unit]
+Description=Acknowledge native Ubuntu Touch userspace
+ConditionPathExists=/etc/light-native-accepted
+After=local-fs.target
+Before=light-usb.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/touch /run/ut-kernel-accepted
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

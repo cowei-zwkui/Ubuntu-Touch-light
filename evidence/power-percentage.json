@@ -1,0 +1,12 @@
+{
+  "kernel_capacity": 100,
+  "kernel_status": "Full",
+  "upower_percentage": 100,
+  "fix": "Start existing Ayatana power indicator after native Lomiri; show-percentage=true",
+  "user_confirmed": "Desktop top-right battery percentage visible",
+  "reboot_service": "active",
+  "lomiri_restarts": 0,
+  "off_charge_ui": "Unresolved: static Ubuntu Touch logo; preview UI displayed 100% but automatic cold-plug entry failed",
+  "off_mode_setting": "Firmware forces back to 1; configuration attempt reverted by firmware",
+  "experimental_auto_hook": "removed; original bounded splash restored"
+}

@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-15",
+  "removed_click_packages": {
+    "notes.ubports": "1.0.2",
+    "weather.ubports": "6.3.0"
+  },
+  "removed_deb_packages": [
+    "lomiri-addressbook-app",
+    "lomiri-messaging-app",
+    "lomiri-dialer-app"
+  ],
+  "removed_dependency_only_metapackages": [
+    "ubuntu-touch-android9plus",
+    "ubuntu-touch"
+  ],
+  "app_version_directories_removed": true,
+  "desktop_entries_absent": true,
+  "target_app_local_data_removed": true,
+  "personal_data_backed_up_for_this_operation": false,
+  "dpkg_audit_passed": true,
+  "retained_packages_verified": [
+    "lomiri",
+    "lomiri-keyboard",
+    "morph-browser-qt6",
+    "lxtask"
+  ],
+  "lomiri_active_no_new_restart": true,
+  "charge_guard_active": true
+}

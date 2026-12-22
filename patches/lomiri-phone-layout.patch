@@ -1,0 +1,185 @@
+--- a/usr/share/lomiri/Panel/Indicators/IndicatorItem.qml
++++ b/usr/share/lomiri/Panel/Indicators/IndicatorItem.qml
+@@ -31,7 +31,7 @@
+     property bool expanded: false
+     property bool finishedExpanding: false
+     property bool selected: false
+-    property real iconHeight: units.gu(2)
++    property real iconHeight: units.gu(2.5)
+     readonly property color color: {
+         if (!expanded) return theme.palette.normal.backgroundText;
+         if (!selected) return theme.palette.disabled.backgroundText;
+@@ -73,7 +73,7 @@
+         anchors.centerIn: parent
+ 
+         width: leftLabelItem.width + iconsItem.width + rightLabelItem.width
+-        implicitHeight: units.gu(2)
++        implicitHeight: units.gu(2.5)
+ 
+         Label {
+             id: leftLabelItem
+@@ -88,7 +88,7 @@
+ 
+             opacity: 1.0
+             font.family: "Ubuntu"
+-            fontSize: "medium"
++            fontSize: "large"
+             font.weight: Font.Light
+             color: root.color
+             Behavior on color { ColorAnimation { duration: LomiriAnimation.FastDuration; easing: LomiriAnimation.StandardEasing } }
+@@ -148,7 +148,7 @@
+ 
+             opacity: 1.0
+             font.family: "Ubuntu"
+-            fontSize: "medium"
++            fontSize: "large"
+             font.weight: Font.Light
+             color: root.color
+             Behavior on color { ColorAnimation { duration: LomiriAnimation.FastDuration; easing: LomiriAnimation.StandardEasing } }
+--- a/usr/share/lomiri/Panel/WithCutouts/LomiriPanel/PanelMenu.qml
++++ b/usr/share/lomiri/Panel/WithCutouts/LomiriPanel/PanelMenu.qml
+@@ -164,7 +164,11 @@
+     }
+ 
+     Rectangle {
+-        anchors.fill: bar
++        // Inset the contents, not the expanded panel's background.
++        anchors.left: parent.left
++        anchors.right: parent.right
++        anchors.top: bar.top
++        anchors.bottom: bar.bottom
+         color: panelColor
+         visible: !root.fullyClosed
+     }
+@@ -189,6 +193,8 @@
+         anchors {
+             left: parent.left
+             right: parent.right
++            leftMargin: units.gu(2.5)
++            rightMargin: units.gu(2.5)
+         }
+         expanded: false
+         enableLateralChanges: false
+--- a/usr/share/lomiri/Panel/WithoutCutouts/LomiriPanel/PanelMenu.qml
++++ b/usr/share/lomiri/Panel/WithoutCutouts/LomiriPanel/PanelMenu.qml
+@@ -162,7 +162,11 @@
+     }
+ 
+     Rectangle {
+-        anchors.fill: bar
++        // Inset the contents, not the expanded panel's background.
++        anchors.left: parent.left
++        anchors.right: parent.right
++        anchors.top: bar.top
++        anchors.bottom: bar.bottom
+         color: panelColor
+         visible: !root.fullyClosed
+     }
+@@ -187,6 +191,8 @@
+         anchors {
+             left: parent.left
+             right: parent.right
++            leftMargin: units.gu(2.5)
++            rightMargin: units.gu(2.5)
+         }
+         expanded: false
+         enableLateralChanges: false
+--- a/usr/share/lomiri/Shell.qml
++++ b/usr/share/lomiri/Shell.qml
+@@ -401,6 +401,46 @@
+             }
+         }
+ 
++        // Native home clock: no input handler, so edge gestures pass through.
++        Column {
++            id: lightDesktopClock
++            objectName: "lightDesktopClock"
++            z: 1
++            anchors.horizontalCenter: parent.horizontalCenter
++            y: panel.panelHeight + parent.height * 0.15
++            spacing: units.gu(1)
++            visible: shell.atDesktop && !shell.showingGreeter
++                     && !launcher.drawerShown && panel.fullyClosed && !stage.spreadShown
++            property date currentTime: new Date()
++
++            Timer {
++                interval: 1000
++                repeat: true
++                running: lightDesktopClock.visible
++                triggeredOnStart: true
++                onTriggered: lightDesktopClock.currentTime = new Date()
++            }
++            Text {
++                anchors.horizontalCenter: parent.horizontalCenter
++                text: Qt.formatDateTime(lightDesktopClock.currentTime, "HH:mm")
++                font.family: "Ubuntu"
++                font.pixelSize: units.gu(6)
++                font.weight: Font.Light
++                color: "white"
++                style: Text.Raised
++                styleColor: "#40000000"
++            }
++            Text {
++                anchors.horizontalCenter: parent.horizontalCenter
++                text: Qt.formatDateTime(lightDesktopClock.currentTime, "yyyy年M月d日 dddd")
++                font.family: "Ubuntu"
++                font.pixelSize: units.gu(2)
++                color: "white"
++                style: Text.Raised
++                styleColor: "#40000000"
++            }
++        }
++
+         TouchGestureArea {
+             anchors.fill: stage
+ 
+@@ -629,11 +669,12 @@
+             blurSource: shell.blurSource
+             z: screenshotEditor.visible ? screenshotEditorContainer.z + 1 : 0
+             mode: shell.usageScenario == "desktop" ? "windowed" : "staged"
+-            minimizedPanelHeight: shell.screenIndex === 0
+-                               && shell.orientation === Qt.PortraitOrientation
+-                               && deviceConfig.collapsedPanelHeight
+-                               || units.gu(3)
++            // Redmi light: taller touch target, keeping any larger cutout inset.
++            minimizedPanelHeight: Math.max(units.gu(4.5),
++                shell.screenIndex === 0 && shell.orientation === Qt.PortraitOrientation
++                    ? (deviceConfig.collapsedPanelHeight || 0) : 0)
+             expandedPanelHeight: units.gu(7)
++            partialWidth: false // Full-width indicator menus on the phone.
+             applicationMenuContentX: launcher.lockedVisible ? launcher.panelWidth : 0
+             screenIndex: shell.screenIndex
+ 
+@@ -706,7 +747,7 @@
+             superPressed: physicalKeysMapper.superPressed
+             superTabPressed: physicalKeysMapper.superTabPressed
+             panelWidth: units.gu(settings.launcherWidth)
+-            lockedVisible: (lockedByUser || shell.atDesktop) && lockAllowed
++            lockedVisible: lockedByUser && lockAllowed // Keep home usable with an edge-revealed Dock.
+             blurSource: shell.blurSource
+             topPanelHeight: panel.panelHeight
+             drawerEnabled: !greeter.active && tutorial.launcherLongSwipeEnabled
+--- a/usr/share/maliit/plugins/lomiri-keyboard/Keyboard.qml
++++ b/usr/share/maliit/plugins/lomiri-keyboard/Keyboard.qml
+@@ -279,13 +279,18 @@
+                 name: "HIDDEN"
+                 PropertyChanges { target: keyboardSurface; y: canvas.height }
+                 onCompleted: {
++                    // Clear the final input strip before potentially expensive
++                    // key/layout cleanup and native-window destruction.
++                    canvas.hidingComplete = true;
++                    fullScreenItem.reportKeyboardVisibleRect();
+                     canvas.languageMenuShown = false;
+                     keypad.closeExtendedKeys();
+                     keypad.activeKeypadState = "NORMAL";
+                     keypad.state = "CHARACTERS";
+-                    maliit_input_method.close();
+-                    canvas.hidingComplete = true;
+-                    reportKeyboardVisibleRect();
++                    Qt.callLater(function() {
++                        if (maliit_geometry.shown === false)
++                            maliit_input_method.close();
++                    });
+                     // Switch back to the previous layout if we're in
+                     // in a layout like emoji that requests switchBack
+                     if (keypad.switchBack && maliit_input_method.previousLanguage) {

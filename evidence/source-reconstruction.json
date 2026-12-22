@@ -1,0 +1,8 @@
+{
+  "method": "SHA256 comparison of all regular source-tree files, excluding out/ and preparation marker",
+  "original_files": 77316,
+  "reconstructed_files": 77316,
+  "different_files": [],
+  "full_kernel_recompiled": false,
+  "note": "Source preparation was rerun; published binaries are the existing phone-tested build. Module tar metadata normalized to root:root and zero timestamp; module file bytes retained."
+}

@@ -1,0 +1,17 @@
+/build/
+/dist/
+/downloads/
+/private/
+__pycache__/
+*.pyc
+*.img
+*.raw
+*.core
+core
+*.pem
+id_ed25519*
+ssh_host_*_key*
+authorized_keys
+known_hosts
+local.conf
+.env*

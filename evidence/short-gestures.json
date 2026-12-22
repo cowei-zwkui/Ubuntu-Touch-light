@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-15",
+  "grid_unit_px": 18,
+  "left_edge_opens_dock_and_drawer_together": true,
+  "left_edge_distance_px": 36,
+  "pull_down_completion_cap_px": 180,
+  "panel_close_completion_cap_px": 108,
+  "greeter_cover_completion_cap_px": 180,
+  "minimum_panel_and_greeter_displacement_px": 36,
+  "short_app_switch_distance_px": 27,
+  "spread_threshold_at_1080px": 237.6,
+  "runtime_lomiri_active": true,
+  "new_qml_errors_observed": false,
+  "user_feedback": "Distances suitable; operation normal",
+  "unlock_authentication_unchanged": true
+}

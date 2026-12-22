@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-15",
+  "browser_version": "24.12.3-0ubuntu1",
+  "runtime_prefix": "/opt/light-angelfish-qt6",
+  "package_count": 152,
+  "global_package_install": false,
+  "main_binary_ldd_r_unresolved": false,
+  "user_confirmation_at_scale_1_8": {
+    "google_search": true,
+    "keyboard": true,
+    "scrolling": true,
+    "bottom_menu": true,
+    "page_proportions": true
+  },
+  "final_scale": 2,
+  "final_scale_user_confirmation": "pending after enlargement request",
+  "normal_launcher_restart": true,
+  "default_mime_types": [
+    "x-scheme-handler/http",
+    "x-scheme-handler/https",
+    "text/html"
+  ],
+  "dock_replaced": true,
+  "gio_open_https_exit_code": 0,
+  "lomiri_url_dispatcher_test_appid": "org.kde.angelfish",
+  "lomiri_url_dispatcher_dispatch_exit_code": 0,
+  "apparmor_label": "unconfined",
+  "sandbox_security_audit": false,
+  "morph_data_retained": true,
+  "qt5_trial_used_as_default": false,
+  "wrapper_sha256": "3eb6e23ca9630730bccb1c12ee3bd21ff68ac7f0fa9a2cffc299f5c7c70397ad"
+}

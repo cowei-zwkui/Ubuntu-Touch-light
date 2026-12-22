@@ -1,0 +1,62 @@
+{
+  "WIFI_RAM_CODE_soc2_2_1_1.bin": {
+    "bytes": 732692,
+    "sha256": "edeaa9b3c332d60737e2705d8812615c82b62ec60ece79b67ee14761cec135ab"
+  },
+  "WIFI_RAM_CODE_soc2_2_1a_1.bin": {
+    "bytes": 722724,
+    "sha256": "adc74832d7a9ff6daca5232972f338d782525c4de0a872f42085f4bea273e95f"
+  },
+  "soc2_2_ram_mcu_1_1_hdr.bin": {
+    "bytes": 185988,
+    "sha256": "f16bd115aff79c74029a784742836bc61c92c2cfbfb08fd603ef83efdb43c3de"
+  },
+  "soc2_2_ram_mcu_1a_1_hdr.bin": {
+    "bytes": 185388,
+    "sha256": "891962d53da797a1f6b0e309fbea4570a27f9c8e107fa02d5744fe92b719e209"
+  },
+  "soc2_2_ram_wifi_1_1_hdr.bin": {
+    "bytes": 241084,
+    "sha256": "1cdd1ea914a2528a6f0f02d3ed2f92992d38d0ea2383772ee8b6925fb8d8881c"
+  },
+  "soc2_2_ram_wifi_1a_1_hdr.bin": {
+    "bytes": 243528,
+    "sha256": "f23ac73c8016e64a22699eae132234332a5ec82391ed2984a5aacf613404e63b"
+  },
+  "soc2_2_ram_bt_1_1_hdr.bin": {
+    "bytes": 685584,
+    "sha256": "15251d880b1928c176023fb90d3bbc96763ff3017e513a5b9facf3de072231d3"
+  },
+  "soc2_2_ram_bt_1a_1_hdr.bin": {
+    "bytes": 687440,
+    "sha256": "048ffc3c43bc819d5ed2ee050aef36ef3e58e70282cb9fe869f446e64de141d9"
+  },
+  "WMT_SOC.cfg": {
+    "bytes": 323,
+    "sha256": "6644260d02f0f917f7e06a066007c2c9690f8ca7cc0fca7bc2cc62542ff5565a"
+  },
+  "WMT_SOC_L19_GL.cfg": {
+    "bytes": 325,
+    "sha256": "122a16c3bb08a506632526b64e34616518c5cf260b486bd84790c5e952237f0b"
+  },
+  "WMT_SOC_L19_IN.cfg": {
+    "bytes": 325,
+    "sha256": "8db4d20394a52d7e4a4d0a17bb8a8f4de4606764022f00837288d6557bbee6b1"
+  },
+  "WMT_SOC_L19N.cfg": {
+    "bytes": 535,
+    "sha256": "6f9845454ddff1783f71e1d3a03cfb1a77bd4f50653f68aea813e1f3366f5072"
+  },
+  "wifi.cfg": {
+    "bytes": 142,
+    "sha256": "704a06bc35c4cea03a32c19bdc34d28a97df7b8c9845d5eb76631f288a952f30"
+  },
+  "txpowerctrl.cfg": {
+    "bytes": 1248,
+    "sha256": "b89a34ca678484564ce73156dc5efed7ee34fe7e4a87711dacce5c16a79fcf43"
+  },
+  "BT_FW.cfg": {
+    "bytes": 443,
+    "sha256": "7696bb23a111a4632acdcf700ff9160d8eeaac8b07239719df968c2a8bf966b7"
+  }
+}

@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Ubuntu Touch Light
+Description=Ubuntu Touch on Redmi Note 11E
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/light-ubuntu-touch
+ScriptFile=/usr/share/plymouth/themes/light-ubuntu-touch/light-ubuntu-touch.script

@@ -1,0 +1,11 @@
+--- a/usr/share/click/preinstalled/clock.ubports/4.1.1/share/lomiri-clock-app/lomiri-clock-app.qml
++++ b/usr/share/click/preinstalled/clock.ubports/4.1.1/share/lomiri-clock-app/lomiri-clock-app.qml
+@@ -39,7 +39,7 @@
+ 
+     minimumWidth: units.gu(40)
+     minimumHeight: units.gu(70)
+-    maximumWidth: units.gu(55)
++    // Let the staged phone shell use the full available display width.
+ 
+     onApplicationStateChanged: {
+         localTimeSource.update()

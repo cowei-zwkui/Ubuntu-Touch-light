@@ -1,0 +1,21 @@
+{
+  "source": "sound/soc/codecs/mt6359.c",
+  "before_sha256": "6c62a142806d8c34d92aa7b1c35a2c466e7e5193ca6a3b8559bb45fc39465f1b",
+  "after_sha256": "a1c4c24614e78b243878f42388c62436b6910970d3985862592ddb2bc60aab0a",
+  "patch_sha256": "0b123b576b19dec2a081fbd21179fe37268ed0711f18890a17fb76307bd469c1",
+  "module_required_crc_mismatches": 0,
+  "built_in_symbol_crc_mismatches": 0,
+  "kernel_sha256": "d379b4fcead7d603017923c9ec6431387ce275d5787772322d9e71e6ac78626a",
+  "kernel_build_marker": "light-audio@light #2",
+  "default_kernel_build_changed": false,
+  "baseline_source": "Fixed Thunder/MiCode source plus kernel/patches/0001-fix-smi-probe-order-and-bounds.patch",
+  "experiment": "v1",
+  "config_changed": false,
+  "modules_required_symbols_checked": 784,
+  "concurrent_media_route_default": false,
+  "new_kernel_binary_distributed": false,
+  "local_private_boot_image": true,
+  "result": "Boot and native desktop successful; concurrent output remains noisy on bottom when digital media is muted. User requests preserving current clean route state.",
+  "unchanged_module_files": 26,
+  "missing_builtin_exports": 0
+}

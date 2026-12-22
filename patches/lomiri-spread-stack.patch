@@ -1,0 +1,273 @@
+--- a/usr/share/lomiri/Stage/Stage.qml
++++ b/usr/share/lomiri/Stage/Stage.qml
+@@ -754,14 +754,14 @@
+     transitions: [
+         Transition {
+             from: "stagedRightEdge,sideStagedRightEdge,windowedRightEdge"; to: "spread"
+-            PropertyAction { target: spreadItem; property: "highlightedIndex"; value: -1 }
++            PropertyAction { target: spreadItem; property: "highlightedIndex"; value: 0 }
+             PropertyAction { target: screensAndWorkspaces; property: "activeWorkspace"; value: WMScreen.currentWorkspace }
+             PropertyAnimation { target: blurLayer; properties: "brightness,blurRadius"; duration: priv.animationDuration }
+         },
+         Transition {
+             to: "spread"
+             PropertyAction { target: screensAndWorkspaces; property: "activeWorkspace"; value: WMScreen.currentWorkspace }
+-            PropertyAction { target: spreadItem; property: "highlightedIndex"; value: appRepeater.count > 1 ? 1 : 0 }
++            PropertyAction { target: spreadItem; property: "highlightedIndex"; value: 0 }
+             PropertyAction { target: floatingFlickable; property: "contentX"; value: 0 }
+         },
+         Transition {
+@@ -882,21 +882,38 @@
+             FloatingFlickable {
+                 id: floatingFlickable
+                 objectName: "spreadFlickable"
++                inputScale: 0.85
+                 anchors.fill: parent
+                 enabled: false
+                 contentWidth: spreadItem.spreadTotalWidth
+ 
+                 function snap(toIndex) {
+-                    var delegate = appRepeater.itemAt(toIndex)
+-                    var targetContentX = floatingFlickable.contentWidth / spreadItem.totalItemCount * toIndex;
+-                    if (targetContentX - floatingFlickable.contentX > spreadItem.rightStackXPos - (spreadItem.spreadItemWidth / 2)) {
+-                        var offset = (spreadItem.rightStackXPos - (spreadItem.spreadItemWidth / 2)) - (targetContentX - floatingFlickable.contentX)
+-                        snapAnimation.to = floatingFlickable.contentX - offset;
+-                        snapAnimation.start();
+-                    } else if (targetContentX - floatingFlickable.contentX < spreadItem.leftStackXPos + units.gu(1)) {
+-                        var offset = (spreadItem.leftStackXPos + units.gu(1)) - (targetContentX - floatingFlickable.contentX);
+-                        snapAnimation.to = floatingFlickable.contentX - offset;
+-                        snapAnimation.start();
++                    if (spreadItem.totalItemCount < 1) return;
++                    var index = Math.max(0, Math.min(spreadItem.totalItemCount - 1, toIndex));
++                    var target = index * spreadItem.cardStep;
++                    spreadItem.highlightedIndex = index;
++                    if (Math.abs(contentX - target) < 0.5) return;
++                    snapAnimation.to = target;
++                    snapAnimation.restart();
++                }
++                onContentXChanged: {
++                    if (root.state === "spread") {
++                        spreadItem.highlightedIndex = spreadItem.centeredIndex;
++                        settleTimer.restart();
++                    }
++                }
++                onDraggingChanged: {
++                    if (dragging) {
++                        snapAnimation.stop();
++                        settleTimer.stop();
++                    } else if (root.state === "spread") settleTimer.restart();
++                }
++                Timer {
++                    id: settleTimer
++                    interval: 120
++                    onTriggered: {
++                        if (root.state === "spread" && !floatingFlickable.dragging && !snapAnimation.running)
++                            floatingFlickable.snap(spreadItem.centeredIndex);
+                     }
+                 }
+                 LomiriNumberAnimation {id: snapAnimation; target: floatingFlickable; property: "contentX"}
+@@ -1712,7 +1729,7 @@
+                             target: appDelegate
+                             x: spreadMaths.targetX
+                             y: spreadMaths.targetY
+-                            z: index
++                            z: spreadMaths.targetZ
+                             height: spreadItem.spreadItemHeight
+                             visible: spreadMaths.itemVisible
+                         }
+@@ -2134,6 +2151,7 @@
+ 
+                 DecoratedWindow {
+                     id: decoratedWindow
++                    preservePreviewAspect: root.mode !== "windowed"
+                     objectName: "decoratedWindow"
+                     anchors.left: appDelegate.left
+                     anchors.top: appDelegate.top
+@@ -2269,6 +2287,7 @@
+                     z: 1
+                     visible: opacity > 0
+                     maxWidth: {
++                        if (root.state === "spread") return spreadItem.spreadItemWidth * spreadMaths.targetScale;
+                         var nextApp = appRepeater.itemAt(index + 1);
+                         if (nextApp) {
+                             return Math.max(iconHeight, nextApp.x - appDelegate.x - units.gu(1))
+--- a/usr/share/lomiri/Stage/Spread/Spread.qml
++++ b/usr/share/lomiri/Stage/Spread/Spread.qml
+@@ -28,7 +28,7 @@
+     property var spreadFlickable
+ 
+     // some config options
+-    property real contentMargin: 0.1 * root.height
++    property real contentMargin: 0.16 * root.height
+     property real contentTopMargin: contentMargin + root.y + windowTitle.height
+     property real contentBottomMargin: contentMargin
+     property real windowTitleTopMargin: contentMargin - windowTitle.height
+@@ -53,7 +53,10 @@
+     readonly property real spreadWidth: rightStackXPos - leftStackXPos
+     readonly property real spreadHeight: root.height
+     readonly property real spreadItemHeight: spreadHeight - contentMargin * 2
+-    readonly property real spreadItemWidth: stackHeight
++    readonly property real spreadItemWidth: stackHeight * root.width / Math.max(1, root.height)
++    readonly property real cardStep: spreadItemWidth * 0.48
++    readonly property real cardPosition: spreadFlickable ? spreadFlickable.contentX / Math.max(1, cardStep) : 0
++    readonly property int centeredIndex: Math.max(0, Math.min(totalItemCount - 1, Math.round(cardPosition)))
+ 
+     readonly property real dynamicLeftRotationAngle: leftRotationAngle * rotationAngleFactor
+     readonly property real dynamicRightRotationAngle: rightRotationAngle * rotationAngleFactor
+@@ -92,7 +95,7 @@
+ 
+     readonly property real visibleItemCount: (spreadWidth / spreadItemWidth) / (1 - itemOverlap)
+ 
+-    readonly property real spreadTotalWidth: Math.max(2,totalItemCount) * spreadWidth / visibleItemCount
++    readonly property real spreadTotalWidth: root.width + Math.max(0, totalItemCount - 1) * cardStep
+ 
+     readonly property real centeringOffset: Math.max(spreadWidth - spreadTotalWidth + (leftStackXPos - leftMargin) * 2, 0) / (2 * spreadWidth)
+ 
+@@ -123,6 +126,8 @@
+         if (highlightedIndex >= itemCount) {
+             highlightedIndex = itemCount - 1
+         }
++        if (spreadFlickable && spreadFlickable.enabled && itemCount > 0)
++            spreadFlickable.snap(Math.max(0, highlightedIndex))
+     }
+ 
+     Keys.onPressed: {
+--- a/usr/share/lomiri/Stage/Spread/SpreadMaths.qml
++++ b/usr/share/lomiri/Stage/Spread/SpreadMaths.qml
+@@ -19,60 +19,24 @@
+ import Utils 0.1
+ import "MathUtils.js" as MathUtils
+ 
++// Phone carousel: centered live card, overlapping neighbors, no 3D fan.
+ Item {
+     id: root
+     anchors { left: parent.left; top: parent.top; margins: units.gu(1) }
+-
+-    // Information about the environment
+     property Item flickable: null
+     property Spread spread: null
+     property int itemIndex: 0
+ 
+-    // Internal
+-    property real spreadPosition: itemIndex/spread.visibleItemCount - flickable.contentX/spread.spreadWidth // 0 -> left stack, 1 -> right stack
+-    property real leftStackingProgress: MathUtils.clamp(MathUtils.map(spreadPosition, 0, -spread.stackItemCount/spread.visibleItemCount  , 0, 1), 0, 1)
+-    property real rightStackingProgress: MathUtils.clamp(MathUtils.map(spreadPosition, 1, 1 + spread.stackItemCount/spread.visibleItemCount  , 0, 1), 0, 1)
+-    property real stackingX: (MathUtils.easeOutCubic(rightStackingProgress) - MathUtils.easeOutCubic(leftStackingProgress)) * spread.stackWidth
+-
+-
+-    QtObject {
+-        id: d
+-        property real spreadScale: MathUtils.clamp(
+-                                       MathUtils.map(spreadPosition, 0, 1, spread.leftStackScale, spread.rightStackScale),
+-                                                 spread.leftStackScale, spread.rightStackScale)
+-
+-        property real selectedScale: (spread.highlightedIndex == itemIndex ? 1.01 : 1)
+-        Behavior on selectedScale { LomiriNumberAnimation { duration: LomiriAnimation.SnapDuration } }
+-
+-    }
+-
+-    // Output
+-    readonly property int targetX: spread.leftStackXPos +
+-                                     spread.spreadWidth * spread.curve.getYFromX(spreadPosition + spread.centeringOffset) +
+-                                     stackingX
+-
+-    readonly property int targetY: spread.contentTopMargin
+-
+-    readonly property real targetAngle: MathUtils.clamp(
+-                            MathUtils.map(targetX, spread.leftStackXPos, spread.rightStackXPos, spread.dynamicLeftRotationAngle, spread.dynamicRightRotationAngle),
+-                            Math.min(spread.dynamicLeftRotationAngle, spread.dynamicRightRotationAngle), Math.max(spread.dynamicLeftRotationAngle, spread.dynamicRightRotationAngle))
+-
+-
+-    readonly property real targetScale: d.spreadScale * d.selectedScale
+-
+-    readonly property real shadowOpacity: 0.2 * (1  - rightStackingProgress) * (1 - leftStackingProgress)
+-
+-
++    readonly property real relativeIndex: itemIndex - spread.cardPosition
++    readonly property real cardDistance: Math.abs(relativeIndex)
++    readonly property real targetScale: Math.max(0.80, 1 - cardDistance * 0.07)
++    readonly property real targetX: (spread.width - spread.spreadItemWidth * targetScale) / 2
++                                   + relativeIndex * spread.cardStep
++    readonly property real targetY: spread.contentTopMargin + Math.min(cardDistance, 3) * units.gu(0.8)
++    readonly property real targetAngle: 0
++    readonly property real targetZ: spread.totalItemCount - 1 - cardDistance * 0.1
++    readonly property real shadowOpacity: 0.30 * Math.max(0, 1 - cardDistance * 0.2)
+     readonly property real closeIconOffset: (targetScale - 1) * (-spread.stackHeight / 2)
+-
+-    readonly property real tileInfoOpacity: Math.min(MathUtils.clamp(MathUtils.map(leftStackingProgress, 0 , 1/(spread.stackItemCount*3), 1, 0), 0 , 1),
+-                                                     MathUtils.clamp(MathUtils.map(spreadPosition, 0.9 , 1, 1, 0), 0 , 1)) /** MathUtils.map(curvedSwitcherProgress, 0.7, 0.9, 0, 1)*/
+-
+-    readonly property bool itemVisible: {
+-        var leftStackHidden = spreadPosition < -(spread.stackItemCount + 1)/spread.visibleItemCount
+-        // don't hide the rightmost
+-        var rightStackHidden = (spreadPosition > 1 + (spread.stackItemCount)/spread.visibleItemCount) && itemIndex !== spread.totalItemCount - 1
+-        return !leftStackHidden && !rightStackHidden
+-    }
+-
++    readonly property real tileInfoOpacity: Math.max(0, 1 - cardDistance * 0.8)
++    readonly property bool itemVisible: cardDistance < 3.2
+ }
+--- a/usr/share/lomiri/Stage/DecoratedWindow.qml
++++ b/usr/share/lomiri/Stage/DecoratedWindow.qml
+@@ -56,6 +56,9 @@
+     property real requestedHeight
+     property real scaleToPreviewProgress: 0
+     property int scaleToPreviewSize: units.gu(30)
++    property bool preservePreviewAspect: false
++    readonly property real previewWidth: preservePreviewAspect
++        ? scaleToPreviewSize * requestedWidth / Math.max(1, requestedHeight) : scaleToPreviewSize
+ 
+     property alias surfaceOrientationAngle: applicationWindow.surfaceOrientationAngle
+ 
+@@ -130,15 +133,15 @@
+                 name: "preview"; when: root.scaleToPreviewProgress > 0
+                 PropertyChanges {
+                     target: root
+-                    implicitWidth: MathUtils.linearAnimation(0, 1, applicationWindow.requestedWidth, root.scaleToPreviewSize, root.scaleToPreviewProgress)
++                    implicitWidth: MathUtils.linearAnimation(0, 1, applicationWindow.requestedWidth, root.previewWidth, root.scaleToPreviewProgress)
+                     implicitHeight: MathUtils.linearAnimation(0, 1, applicationWindow.requestedHeight, root.scaleToPreviewSize, root.scaleToPreviewProgress)
+                 }
+                 PropertyChanges {
+                     target: applicationWindow;
+ //                    requestedWidth: applicationWindow.oldRequestedWidth
+ //                    requestedHeight: applicationWindow.oldRequestedHeight
+-                    width: MathUtils.linearAnimation(0, 1, applicationWindow.requestedWidth, applicationWindow.minSize, root.scaleToPreviewProgress)
+-                    height: MathUtils.linearAnimation(0, 1, applicationWindow.requestedHeight, applicationWindow.minSize, root.scaleToPreviewProgress)
++                    width: MathUtils.linearAnimation(0, 1, applicationWindow.requestedWidth, root.preservePreviewAspect ? applicationWindow.requestedWidth : applicationWindow.minSize, root.scaleToPreviewProgress)
++                    height: MathUtils.linearAnimation(0, 1, applicationWindow.requestedHeight, root.preservePreviewAspect ? applicationWindow.requestedHeight : applicationWindow.minSize, root.scaleToPreviewProgress)
+                     itemScale: root.implicitWidth / width
+                 }
+             }
+--- a/usr/share/lomiri/Components/FloatingFlickable.qml
++++ b/usr/share/lomiri/Components/FloatingFlickable.qml
+@@ -30,6 +30,14 @@
+     or limitation.
+  */
+ Item {
++    id: root
++    property real inputScale: 1
++    property point pressPosition: Qt.point(0, 0)
++    function scaledPosition(position) {
++        return Direction.isHorizontal(swipeArea.direction)
++            ? Qt.point(pressPosition.x + (position.x - pressPosition.x) * inputScale, position.y)
++            : Qt.point(position.x, pressPosition.y + (position.y - pressPosition.y) * inputScale);
++    }
+     property alias contentWidth: flickable.contentWidth
+     property alias contentHeight: flickable.contentHeight
+     property alias contentX: flickable.contentX
+@@ -56,8 +64,12 @@
+         anchors.fill: parent
+         direction: Direction.Horizontal
+ 
+-        onTouchPositionChanged: mouseEventGenerator.move(touchPosition);
+-        onDraggingChanged: dragging ? mouseEventGenerator.press(touchPosition)
+-                                    : mouseEventGenerator.release(touchPosition)
++        onTouchPositionChanged: mouseEventGenerator.move(root.scaledPosition(touchPosition));
++        onDraggingChanged: {
++            if (dragging) {
++                root.pressPosition = touchPosition;
++                mouseEventGenerator.press(touchPosition);
++            } else mouseEventGenerator.release(root.scaledPosition(touchPosition));
++        }
+     }
+ }

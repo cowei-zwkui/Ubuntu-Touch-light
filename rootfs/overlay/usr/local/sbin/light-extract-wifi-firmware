@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Copy light Wi-Fi firmware from the owner's live super partition, read-only.
+
+Verifies Android LP geometry/header/table SHA256 checksums. Supports the single
+linear vendor extent tested on this device; other layouts fail without changes.
+Requires root, losetup and debugfs. Never mounts or writes the original partition.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import struct
+import subprocess
+import tempfile
+
+NAMES = (
+    'WIFI_RAM_CODE_soc2_2_1_1.bin', 'WIFI_RAM_CODE_soc2_2_1a_1.bin',
+    'soc2_2_ram_mcu_1_1_hdr.bin', 'soc2_2_ram_mcu_1a_1_hdr.bin',
+    'soc2_2_ram_wifi_1_1_hdr.bin', 'soc2_2_ram_wifi_1a_1_hdr.bin',
+    'soc2_2_ram_bt_1_1_hdr.bin', 'soc2_2_ram_bt_1a_1_hdr.bin',
+    'WMT_SOC.cfg', 'WMT_SOC_L19_GL.cfg', 'WMT_SOC_L19_IN.cfg',
+    'WMT_SOC_L19N.cfg', 'wifi.cfg', 'txpowerctrl.cfg', 'BT_FW.cfg',
+)
+REQUIRED = {'WIFI_RAM_CODE_soc2_2_1_1.bin', 'soc2_2_ram_mcu_1_1_hdr.bin',
+            'soc2_2_ram_wifi_1_1_hdr.bin', 'soc2_2_ram_bt_1_1_hdr.bin', 'WMT_SOC.cfg'}
+
+
+def checked_hash(data, offset, expected):
+    copy = bytearray(data)
+    copy[offset:offset+32] = bytes(32)
+    if hashlib.sha256(copy).digest() != expected:
+        raise ValueError('LP metadata checksum mismatch')
+
+
+def vendor_extent(source, slot):
+    with open(source, 'rb') as stream:
+        head = stream.read(1 << 20)
+    magic, size = struct.unpack_from('<II', head, 4096)
+    if magic != 0x616c4467 or size != 52:
+        raise ValueError('Unsupported LP geometry')
+    geometry = head[4096:4096+size]
+    checked_hash(geometry, 8, geometry[8:40])
+    maximum, slots, _ = struct.unpack_from('<III', geometry, 40)
+    index = 0 if slot == 'a' else 1
+    if not 4096 <= maximum <= 131072 or not index < slots <= 3:
+        raise ValueError('Unsupported LP slots')
+    start = 12288 + index * maximum
+    magic, major, _, header_size = struct.unpack_from('<IHHI', head, start)
+    if magic != 0x414c5030 or major != 10 or not 128 <= header_size <= 4096:
+        raise ValueError('Unsupported LP header')
+    header = head[start:start+header_size]
+    checked_hash(header, 12, header[12:44])
+    table_size = struct.unpack_from('<I', header, 44)[0]
+    if header_size + table_size > maximum:
+        raise ValueError('LP tables exceed slot')
+    tables = head[start+header_size:start+header_size+table_size]
+    if hashlib.sha256(tables).digest() != header[48:80]:
+        raise ValueError('LP table checksum mismatch')
+
+    def table(offset, minimum):
+        first, count, stride = struct.unpack_from('<III', header, offset)
+        if count > 4096 or stride < minimum or first + count * stride > len(tables):
+            raise ValueError('Invalid LP table descriptor')
+        return [tables[first+i*stride:first+(i+1)*stride] for i in range(count)]
+
+    parts, extents = table(80, 52), table(92, 24)
+    wanted = ('vendor_' + slot).encode()
+    for entry in parts:
+        if entry[:36].split(b'\0', 1)[0] != wanted:
+            continue
+        _, first, count, _ = struct.unpack_from('<IIII', entry, 36)
+        if count != 1 or first >= len(extents):
+            raise ValueError('Only a single linear vendor extent is supported')
+        sectors, kind, sector, device = struct.unpack_from('<QIQI', extents[first])
+        length, offset = sectors * 512, sector * 512
+        capacity = int(subprocess.check_output(['blockdev', '--getsize64', source]))
+        if kind != 0 or device != 0 or not 0 < length <= 2**31 or offset + length > capacity:
+            raise ValueError('Unsupported or out-of-bounds vendor extent')
+        return offset, length
+    raise ValueError('Active-slot vendor partition not found')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--super', default='/dev/disk/by-partlabel/super')
+    parser.add_argument('--slot', choices=('a', 'b'))
+    parser.add_argument('--destination', type=Path, default=Path('/usr/lib/firmware'))
+    parser.add_argument('--manifest', type=Path, default=Path('/root/light-wifi-firmware-manifest.json'))
+    args = parser.parse_args()
+    if os.geteuid() != 0:
+        parser.error('Run as root on your own phone')
+    slot = args.slot
+    if slot is None:
+        values = [x.split('=', 1)[1].lstrip('_') for x in Path('/proc/cmdline').read_text().split()
+                  if x.startswith('androidboot.slot_suffix=')]
+        if len(values) != 1 or values[0] not in ('a', 'b'):
+            parser.error('Cannot determine slot; specify --slot a or b')
+        slot = values[0]
+    offset, length = vendor_extent(args.super, slot)
+    loop = subprocess.check_output(['losetup', '--find', '--show', '--read-only',
+                                    '--offset', str(offset), '--sizelimit', str(length), args.super],
+                                   text=True).strip()
+    manifest = {}
+    try:
+        with tempfile.TemporaryDirectory(prefix='light-wifi-fw-') as tmp:
+            for name in NAMES:
+                target = Path(tmp) / name
+                for directory in ('/firmware', '/etc/firmware'):
+                    subprocess.run(['debugfs', '-R', f'dump {directory}/{name} {target}', loop],
+                                   capture_output=True, check=False, timeout=20)
+                    if target.is_file() and target.stat().st_size:
+                        break
+                if not target.is_file() or not target.stat().st_size:
+                    continue
+                data = target.read_bytes()
+                if name.startswith('soc2_') and data[16:20] != b'ALPS':
+                    raise ValueError('Unexpected firmware header: ' + name)
+                manifest[name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+            if REQUIRED - manifest.keys():
+                raise ValueError('Missing required firmware: ' + str(REQUIRED - manifest.keys()))
+            args.destination.mkdir(parents=True, exist_ok=True)
+            for name in manifest:
+                target = args.destination / name
+                with tempfile.NamedTemporaryFile(dir=args.destination, prefix='.light-fw-', delete=False) as output:
+                    staging = Path(output.name)
+                    try:
+                        with (Path(tmp) / name).open('rb') as source:
+                            shutil.copyfileobj(source, output)
+                        output.flush()
+                        os.fsync(output.fileno())
+                        staging.chmod(0o644)
+                        os.replace(staging, target)
+                    finally:
+                        staging.unlink(missing_ok=True)
+            args.manifest.write_text(json.dumps(manifest, indent=2) + '\n')
+            print(json.dumps(manifest, indent=2))
+    finally:
+        subprocess.run(['losetup', '--detach', loop], check=True, timeout=10)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-15",
+  "home_only_transparency": true,
+  "app_background_opaque_screenshot": true,
+  "desktop_wallpaper_screenshot": true,
+  "drawer_sync": "left-aligned background width follows actual drawer.x/width reveal; no separate opacity animation",
+  "fonts": "medium retained",
+  "lomiri_active": true,
+  "lomiri_restarts": 0,
+  "user_gesture_confirmation": "pending",
+  "browser_back_default_enabled": true,
+  "browser_back_user_confirmation": true,
+  "browser_user_navigation_preferences_before": "NavigationBar group absent",
+  "browser_back_active_config": "user angelfishrc NavigationBar/navBarBack=true",
+  "browser_system_default_only": "tested ineffective; removed"
+}

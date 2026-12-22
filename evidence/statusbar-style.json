@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-15",
+  "label_font_size_before": "large",
+  "label_font_size_after": "medium",
+  "collapsed_background_opacity": 0,
+  "expanded_background_opacity": 1,
+  "panel_color_preserved": true,
+  "side_margins_gu": 2.5,
+  "panel_height_gu": 4.5,
+  "variants": [
+    "WithCutouts",
+    "WithoutCutouts"
+  ],
+  "live_deployment": "host GNU patch; exact before/after SHA verified on phone",
+  "rollback_archive": "/var/backups/light-statusbar-style-original.tar.gz",
+  "lomiri_active": true,
+  "lomiri_restarts": 0,
+  "desktop_screenshot_confirmed": true,
+  "expanded_menu_user_confirmation": "not repeated"
+}

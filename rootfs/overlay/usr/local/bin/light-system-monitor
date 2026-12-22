@@ -1,0 +1,10 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Native GTK3 task manager over the already-running Xwayland display.
+set -eu
+export GDK_BACKEND=x11
+export DISPLAY="${DISPLAY:-:0}"
+export GDK_SCALE=2
+export GDK_DPI_SCALE=1
+export APP_ID=lxtask
+exec /usr/bin/lxtask "$@"

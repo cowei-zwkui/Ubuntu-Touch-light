@@ -1,0 +1,20 @@
+{
+  "user_confirmed": "Terminal click/scroll above visible keyboard and keyboard input all normal",
+  "library_sha256": "4a8ed36c0738af6f2524b3ffffbccd6d228c8729e3a43ebb928fddb985e21632",
+  "source_rebuild": "byte-identical",
+  "method": "XCB ShapeInput -> Mir AbstractShell modify_surface -> QtMir inputBounds",
+  "direct_surface_set_input_region": "tested; insufficient",
+  "shell_input_method": "Explicit Maliit/DBus environment enabled for network password dialogs",
+  "event_driven_revision": {
+    "sha256": "567355fbed81f6f58d1be0632ddd687fa2761ee5de6a04a974eed75170ebdb40",
+    "shape_notify": true,
+    "window_cache": true,
+    "rediscover_on_surface_generation": true,
+    "observed_min_update_gap_ms": 4.037,
+    "user_accepted_current_smoother": true,
+    "hide_tail_pause_unresolved": true,
+    "slide_animation_preserved": true,
+    "keyboard_render_loop": "threaded",
+    "gpu_test_reverted_min_hz": 390000000
+  }
+}

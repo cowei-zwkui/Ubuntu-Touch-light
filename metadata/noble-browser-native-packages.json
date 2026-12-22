@@ -1,0 +1,40 @@
+[
+  {
+    "Package": "libqt6waylandcompositor6",
+    "Version": "6.10.2-5+0~20260608204933.3+ubports24.04.2~1.gbpa36274",
+    "Filename": "pool/main/q/qt6-wayland/libqt6waylandcompositor6_6.10.2-5+0~20260608204933.3+ubports24.04.2~1.gbpa36274_arm64.deb",
+    "Size": "470458",
+    "SHA256": "d46f349e4826367b947335369ab2c3ebe68225b47e9914469cb7d9cd94dc12c9",
+    "Depends": "libc6 (>= 2.17), libopengl0, libqt6core6t64 (>= 6.10.2+dfsg~), libqt6gui6 (>= 6.10.2+dfsg~), libqt6opengl6 (>= 6.10.2+dfsg~), libqt6qml6 (>= 6.10.2+dfsg~), libqt6quick6 (>= 6.10.2+dfsg~), libstdc++6 (>= 12), libwayland-server0 (>= 1.9.91), libxkbcommon0 (>= 0.5.0), qt6-base-private-abi (= 6.10.2), qt6-declarative-private-abi (= 6.10.2)",
+    "URL": "https://repo.ubports.com/pool/main/q/qt6-wayland/libqt6waylandcompositor6_6.10.2-5+0~20260608204933.3+ubports24.04.2~1.gbpa36274_arm64.deb"
+  },
+  {
+    "Package": "libqt6wlshellintegration6",
+    "Version": "6.10.2+dfsg-14+0~20260608121858.24+ubports24.04.2~1.gbpe1e823",
+    "Filename": "pool/main/q/qt6-base/libqt6wlshellintegration6_6.10.2+dfsg-14+0~20260608121858.24+ubports24.04.2~1.gbpe1e823_arm64.deb",
+    "Size": "109424",
+    "SHA256": "f68320f4695726b5d7d9b042148bc576825b27a0c3328d3bea0fb6d8e9e0e168",
+    "Depends": "libc6 (>= 2.17), libqt6core6t64 (>= 6.10.2), libqt6gui6 (>= 6.1.2), libqt6waylandclient6 (>= 6.10.2), libstdc++6 (>= 12), libwayland-client0 (>= 1.20.0), qt6-base-private-abi (= 6.10.2)",
+    "URL": "https://repo.ubports.com/pool/main/q/qt6-base/libqt6wlshellintegration6_6.10.2+dfsg-14+0~20260608121858.24+ubports24.04.2~1.gbpe1e823_arm64.deb"
+  },
+  {
+    "Package": "qt6-wayland",
+    "Version": "6.10.2-5+0~20260608204933.3+ubports24.04.2~1.gbpa36274",
+    "Filename": "pool/main/q/qt6-wayland/qt6-wayland_6.10.2-5+0~20260608204933.3+ubports24.04.2~1.gbpa36274_arm64.deb",
+    "Size": "106686",
+    "SHA256": "c785794e27e36365fb91ca482911554760e177f9cbd1803e1456054315dc1e45",
+    "Depends": "libqt6wlshellintegration6, libc6 (>= 2.17), libegl1, libopengl0, libqt6core6t64 (>= 6.10.2+dfsg~), libqt6dbus6 (>= 6.10.2+dfsg~), libqt6gui6 (>= 6.10.2+dfsg~), libqt6opengl6 (>= 6.10.2+dfsg~), libqt6svg6 (>= 6.10.2~), libqt6waylandclient6 (>= 6.10.2+dfsg~), libqt6waylandcompositor6 (>= 6.6.0), libstdc++6 (>= 12), libwayland-client0 (>= 1.20.0), libwayland-server0 (>= 1.8.0), qt6-base-private-abi (= 6.10.2), qt6-waylandcompositor-private-abi (= 6.10.2)",
+    "URL": "https://repo.ubports.com/pool/main/q/qt6-wayland/qt6-wayland_6.10.2-5+0~20260608204933.3+ubports24.04.2~1.gbpa36274_arm64.deb"
+  },
+  {
+    "Package": "libvulkan1",
+    "Version": "1.3.275.0-1build1",
+    "Filename": "pool/main/v/vulkan-loader/libvulkan1_1.3.275.0-1build1_arm64.deb",
+    "Size": "149690",
+    "SHA256": "9459488a53ead304d00587c874f9b31d56d59c9aeae5c46b6f78801a89d53e63",
+    "URL": "https://ports.ubuntu.com/pool/main/v/vulkan-loader/libvulkan1_1.3.275.0-1build1_arm64.deb",
+    "Install": "Extract native loader privately; do not replace system libvulkan1-hybris",
+    "Member": "./usr/lib/aarch64-linux-gnu/libvulkan.so.1.3.275",
+    "PayloadSHA256": "1384294a60185c780fb324dfa87fc3367bdd6e4f71a8307a52c329ca2bcafe0a"
+  }
+]

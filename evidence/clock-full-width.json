@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-15",
+  "package": "clock.ubports",
+  "version": "4.1.1",
+  "display": [
+    1080,
+    2408
+  ],
+  "before_width_cap_pixels": 990,
+  "removed_property": "maximumWidth: units.gu(55)",
+  "after_capture_full_width": true,
+  "user_confirmation": "pending",
+  "clock_qml_sha256": "c6be2811357e1ecb8b3bf878adc63c83cb37abdc0e766ffaf421db4d249d768b",
+  "normal_reboot_capture_full_width": true
+}
